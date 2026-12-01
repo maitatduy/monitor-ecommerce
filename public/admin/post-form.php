@@ -5,7 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/queries.php';
 
-require_local_access();
+require_admin();
 
 $is_edit = filter_has_var(INPUT_GET, 'id');
 $id = get_number('id');

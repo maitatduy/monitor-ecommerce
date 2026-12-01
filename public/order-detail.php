@@ -5,9 +5,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/queries.php';
 
-require_local_access();
+$user = require_login();
 
-$order = get_order(require_id(), DEMO_USER_ID) ?? show_not_found('Đơn hàng này không tồn tại.');
+$order = get_order(require_id(), $user['id']) ?? show_not_found('Đơn hàng này không tồn tại.');
 $page_title = 'Đơn ' . $order['code'] . ' - Monito';
 $page_description = 'Chi tiết đơn hàng tại Monito.';
 $page_styles = ['shop.css'];
@@ -22,7 +22,6 @@ require __DIR__ . '/../includes/partials/header.php';
             <h1>Đơn <?= e($order['code']) ?></h1>
             <span class="order-status order-status--<?= e($order['status']) ?>"><?= e(ORDER_STATUSES[$order['status']]) ?></span>
         </div>
-        <p class="form-message">Đây là đơn hàng mẫu.</p>
         <div class="account-layout">
             <?php require __DIR__ . '/../includes/partials/account-nav.php'; ?>
             <div class="checkout-form">

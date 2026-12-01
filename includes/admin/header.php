@@ -32,9 +32,14 @@ require __DIR__ . '/head.php';
         </nav>
         <ul class="admin-sidebar__links">
             <li><a href="../index.php">Xem trang web</a></li>
-            <li><a href="login.php">Trang đăng nhập</a></li>
+            <li>
+                <form method="post" action="../logout.php">
+                    <?= csrf_field() ?>
+                    <button class="admin-sidebar__logout" type="submit">Đăng xuất</button>
+                </form>
+            </li>
         </ul>
     </div>
 </aside>
 <main class="admin-main" id="noi-dung">
-    <p class="admin-notice">Dữ liệu được đọc từ database. Chức năng thêm, sửa, xóa và phân quyền chưa hoàn thiện.</p>
+    <p class="admin-notice">Dữ liệu được đọc từ database. Chức năng thêm, sửa, xóa chưa hoàn thiện.</p>

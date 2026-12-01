@@ -4,7 +4,34 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
 
-require_local_access();
+start_session();
+
+$signed_in = current_user();
+
+if ($signed_in !== null && $signed_in['role'] === 'admin') {
+    redirect('index.php');
+}
+
+$email = '';
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email = strtolower(post_text('email'));
+
+    if (!is_valid_csrf()) {
+        http_response_code(403);
+        $errors[] = SESSION_EXPIRED_MESSAGE;
+    } else {
+        $error = attempt_login($email, post_password('password'), 'admin');
+
+        if ($error === null) {
+            redirect(take_next_page('admin', 'index.php'));
+        }
+
+        http_response_code(422);
+        $errors[] = $error;
+    }
+}
 
 $page_title = 'Đăng nhập';
 
@@ -18,10 +45,12 @@ require __DIR__ . '/../../includes/admin/head.php';
     </a>
     <h1>Đăng nhập quản trị</h1>
     <p class="admin-muted">Dành cho quản trị viên Monito.</p>
-    <form class="admin-form" method="post" data-demo-form>
+    <form class="admin-form" method="post">
+        <?= csrf_field() ?>
+        <?php require __DIR__ . '/../../includes/partials/form-errors.php'; ?>
         <div class="field">
             <label for="admin-email">Email</label>
-            <input class="input" id="admin-email" name="email" type="email" placeholder="Nhập email" autocomplete="username" required>
+            <input class="input" id="admin-email" name="email" type="email" value="<?= e($email) ?>" maxlength="190" placeholder="Nhập email" autocomplete="username" required>
         </div>
         <div class="field">
             <label for="admin-password">Mật khẩu</label>
@@ -31,9 +60,8 @@ require __DIR__ . '/../../includes/admin/head.php';
             </div>
         </div>
         <button class="button button--primary" type="submit">Đăng nhập</button>
-        <p class="form-message" role="status" hidden>Chức năng đăng nhập đang được phát triển. Thông tin của bạn chưa được gửi đi.</p>
     </form>
-    <a class="admin-link" href="index.php">Xem giao diện quản trị mẫu</a>
+    <a class="admin-link" href="../index.php">Về trang chủ</a>
 </main>
 </body>
 </html>

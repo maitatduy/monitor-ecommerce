@@ -5,7 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/queries.php';
 
-require_local_access();
+require_admin();
 
 $page_title = 'Bài viết';
 $admin_page = 'posts';
