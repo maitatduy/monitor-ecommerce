@@ -1,0 +1,176 @@
+.auth {
+    overflow: hidden;
+    border: 1px solid var(--color-neutral-10);
+    border-radius: 20px;
+    background: var(--color-neutral-00);
+    box-shadow: var(--shadow-card);
+}
+
+.auth__visual {
+    display: none;
+}
+
+.auth__panel {
+    padding: 32px 20px;
+}
+
+.auth__title {
+    color: var(--color-primary);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 38px;
+}
+
+.auth__intro {
+    margin-top: 4px;
+    color: var(--color-neutral-60);
+}
+
+.auth__form {
+    display: grid;
+    gap: 20px;
+    margin-top: 32px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.field__hint {
+    color: var(--color-neutral-60);
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field .input {
+    padding-right: 72px;
+}
+
+.password-field__toggle {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 60px;
+    height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.password-field__toggle:hover {
+    color: var(--color-primary-40);
+}
+
+.password-field__toggle:focus-visible {
+    outline-offset: -3px;
+}
+
+.auth__switch {
+    margin-top: 24px;
+    color: var(--color-neutral-60);
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+}
+
+.auth__switch a {
+    color: var(--color-primary);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.auth__switch a:hover {
+    color: var(--color-primary-40);
+}
+
+@media (min-width: 768px) {
+    .auth__panel {
+        width: min(100%, 560px);
+        margin-inline: auto;
+        padding: 48px 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .auth {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: 680px;
+    }
+
+    .auth__visual {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        background: var(--color-secondary-40);
+        isolation: isolate;
+    }
+
+    .auth__panel {
+        align-self: center;
+    }
+
+    .auth__slogan {
+        padding: 48px 40px;
+        color: var(--color-primary-80);
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 60px;
+    }
+
+    .auth__slogan span {
+        display: block;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 38px;
+    }
+
+    .auth__image {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 600px;
+        max-width: none;
+        height: 400px;
+        object-fit: cover;
+        transform: translateX(-50%);
+    }
+
+    .auth__shape {
+        position: absolute;
+        z-index: -1;
+        width: 560px;
+        height: 560px;
+        border-radius: 99px;
+    }
+
+    .auth__shape--yellow {
+        top: 270px;
+        left: 120px;
+        background: var(--color-secondary);
+        transform: rotate(25.23deg);
+    }
+
+    .auth__shape--navy {
+        top: 400px;
+        left: -120px;
+        background: var(--color-primary);
+        transform: rotate(9.35deg);
+    }
+}
