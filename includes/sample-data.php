@@ -33,3 +33,98 @@ $brands = [
     ['name' => "Butcher's", 'image' => 'butchers.webp', 'width' => 130, 'height' => 56],
     ['name' => 'Pedigree', 'image' => 'pedigree.webp', 'width' => 116, 'height' => 72],
 ];
+
+$categories = [
+    ['name' => 'Chó nhỏ', 'type' => 'pet'],
+    ['name' => 'Chó lớn', 'type' => 'pet'],
+    ['name' => 'Thức ăn cho chó', 'type' => 'product'],
+    ['name' => 'Thức ăn cho mèo', 'type' => 'product'],
+    ['name' => 'Đồ chơi', 'type' => 'product'],
+    ['name' => 'Trang phục', 'type' => 'product'],
+];
+
+$posts = [
+    [
+        'title' => 'Pomeranian là giống chó gì? Cách nhận biết chó Pomeranian',
+        'excerpt' => 'Pomeranian là giống chó nhỏ, có bộ lông dày và tính cách lanh lợi.',
+        'content' => "Pomeranian là giống chó nhỏ, thường được nhận biết nhờ bộ lông dày, tai dựng và đuôi cong trên lưng.\n\nKhi chọn một bé Pomeranian, bạn nên hỏi về nguồn gốc, tình trạng sức khỏe và lịch tiêm phòng. Bộ lông của bé cũng cần được chải thường xuyên.",
+        'date' => '28/11/2026',
+        'status' => 'published',
+        'image' => 'assets/images/blog/pomeranian.webp',
+    ],
+    [
+        'title' => 'Chế độ ăn cho chó mà bạn cần biết',
+        'excerpt' => 'Khẩu phần ăn nên phù hợp với tuổi, cân nặng và tình trạng sức khỏe của chó.',
+        'content' => "Nhu cầu ăn uống của chó thay đổi theo tuổi, cân nặng, mức vận động và tình trạng sức khỏe.\n\nBạn nên đổi thức ăn từ từ và luôn chuẩn bị nước sạch. Nếu bé bỏ ăn hoặc có dấu hiệu bất thường, hãy hỏi bác sĩ thú y.",
+        'date' => '25/11/2026',
+        'status' => 'published',
+        'image' => null,
+    ],
+    [
+        'title' => 'Vì sao chó cắn phá đồ đạc và cách phòng tránh',
+        'excerpt' => 'Chó có thể cắn đồ khi mọc răng, buồn chán hoặc cần vận động nhiều hơn.',
+        'content' => "Chó có thể cắn phá đồ đạc khi mọc răng, buồn chán, căng thẳng hoặc chưa được vận động đủ.\n\nHãy cất những đồ dễ gây nguy hiểm, chuẩn bị đồ chơi phù hợp và dành thời gian chơi cùng bé. Nếu tình trạng kéo dài, bạn nên hỏi bác sĩ thú y hoặc người huấn luyện.",
+        'date' => '20/11/2026',
+        'status' => 'published',
+        'image' => null,
+    ],
+];
+
+$payment_methods = [
+    'cod' => 'Thanh toán khi nhận hàng',
+    'bank_transfer' => 'Chuyển khoản ngân hàng',
+];
+
+$order_statuses = [
+    'pending' => 'Chờ xác nhận',
+    'shipping' => 'Đang giao',
+    'completed' => 'Hoàn thành',
+    'cancelled' => 'Đã hủy',
+];
+
+$orders = [
+    [
+        'code' => 'DH0003',
+        'date' => '01/12/2026',
+        'status' => 'pending',
+        'payment' => 'cod',
+        'customer' => 'Khách hàng mẫu 1',
+        'email' => 'khach1@example.com',
+        'phone' => '0000000001',
+        'address' => 'Địa chỉ mẫu 1',
+        'note' => '',
+        'items' => [
+            ['product_id' => 1, 'name' => $products[1]['name'], 'price' => 165000, 'quantity' => 2],
+            ['product_id' => 7, 'name' => $products[7]['name'], 'price' => 250000, 'quantity' => 1],
+        ],
+    ],
+    [
+        'code' => 'DH0002',
+        'date' => '29/11/2026',
+        'status' => 'shipping',
+        'payment' => 'bank_transfer',
+        'customer' => 'Khách hàng mẫu 1',
+        'email' => 'khach1@example.com',
+        'phone' => '0000000001',
+        'address' => 'Địa chỉ mẫu 1',
+        'note' => 'Gọi trước khi giao.',
+        'items' => [
+            ['product_id' => 3, 'name' => $products[3]['name'], 'price' => 410000, 'quantity' => 1],
+        ],
+    ],
+    [
+        'code' => 'DH0001',
+        'date' => '20/11/2026',
+        'status' => 'completed',
+        'payment' => 'cod',
+        'customer' => 'Khách hàng mẫu 1',
+        'email' => 'khach1@example.com',
+        'phone' => '0000000001',
+        'address' => 'Địa chỉ mẫu 1',
+        'note' => '',
+        'items' => [
+            ['product_id' => 4, 'name' => $products[4]['name'], 'price' => 350000, 'quantity' => 1],
+            ['product_id' => 6, 'name' => $products[6]['name'], 'price' => 400000, 'quantity' => 1],
+        ],
+    ],
+];

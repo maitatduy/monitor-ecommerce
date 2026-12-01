@@ -21,10 +21,6 @@
     line-height: 32px;
 }
 
-[hidden] {
-    display: none !important;
-}
-
 .admin-sidebar {
     background: var(--color-primary);
     color: var(--color-neutral-00);

@@ -73,7 +73,7 @@ require __DIR__ . '/../includes/partials/header.php';
             <h1 class="product-summary__name"><?= e($detail['name']) ?></h1>
             <p class="product-summary__price"><?= e(format_price($detail['price'])) ?></p>
             <div class="product-summary__actions">
-                <button class="button button--primary button--medium button--bold" type="button" disabled>Liên hệ</button>
+                <a class="button button--primary button--medium button--bold" href="contact.php">Liên hệ</a>
                 <button class="button button--outline button--medium button--bold" type="button" disabled>Chat với Monito</button>
             </div>
 

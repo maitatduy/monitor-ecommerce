@@ -1,6 +1,7 @@
 <?php
 $admin_nav = [
     ['key' => 'dashboard', 'label' => 'Tổng quan', 'url' => 'index.php'],
+    ['key' => 'orders', 'label' => 'Đơn hàng', 'url' => 'orders.php'],
     ['key' => 'pets', 'label' => 'Thú cưng', 'url' => 'pets.php'],
     ['key' => 'products', 'label' => 'Sản phẩm', 'url' => 'products.php'],
     ['key' => 'categories', 'label' => 'Danh mục & thương hiệu', 'url' => 'categories.php'],

@@ -13,14 +13,12 @@
         <nav class="site-footer__nav" aria-label="Liên kết cuối trang">
             <ul>
                 <?php foreach ($nav_items as $item): ?>
-                    <li>
-                        <?php if ($item['url'] !== null): ?>
-                            <a href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a>
-                        <?php else: ?>
-                            <a role="link" aria-disabled="true"><?= e($item['label']) ?></a>
-                        <?php endif; ?>
-                    </li>
+                    <li><a href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a></li>
                 <?php endforeach; ?>
+                <li><a href="blog.php">Kiến thức</a></li>
+                <li><a href="orders.php">Đơn hàng</a></li>
+                <li><a href="policy.php?page=shipping">Giao hàng</a></li>
+                <li><a href="policy.php?page=returns">Đổi trả</a></li>
             </ul>
         </nav>
 
@@ -31,11 +29,12 @@
             </a>
             <p class="site-footer__copyright">© 2022 Monito. Đã đăng ký bản quyền.</p>
             <ul class="site-footer__legal">
-                <li><a role="link" aria-disabled="true">Điều khoản dịch vụ</a></li>
-                <li><a role="link" aria-disabled="true">Chính sách bảo mật</a></li>
+                <li><a href="policy.php?page=terms">Điều khoản dịch vụ</a></li>
+                <li><a href="policy.php?page=privacy">Chính sách bảo mật</a></li>
             </ul>
         </div>
     </div>
 </footer>
+<p class="toast" role="status" data-toast></p>
 </body>
 </html>

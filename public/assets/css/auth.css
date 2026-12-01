@@ -32,6 +32,14 @@
     margin-top: 32px;
 }
 
+.auth__forgot {
+    justify-self: end;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
 .auth__switch {
     margin-top: 24px;
     color: var(--color-neutral-60);

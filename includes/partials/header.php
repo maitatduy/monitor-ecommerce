@@ -1,9 +1,10 @@
 <?php
 $nav_items = [
     ['label' => 'Trang chủ', 'url' => 'index.php'],
-    ['label' => 'Danh mục', 'url' => 'category.php'],
-    ['label' => 'Giới thiệu', 'url' => null],
-    ['label' => 'Liên hệ', 'url' => null],
+    ['label' => 'Thú cưng', 'url' => 'category.php'],
+    ['label' => 'Sản phẩm', 'url' => 'products.php'],
+    ['label' => 'Giới thiệu', 'url' => 'about.php'],
+    ['label' => 'Liên hệ', 'url' => 'contact.php'],
 ];
 ?>
 <!doctype html>
@@ -21,6 +22,7 @@ $nav_items = [
         <link rel="stylesheet" href="assets/css/<?= e($page_style) ?>">
     <?php endforeach; ?>
     <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/cart.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
@@ -44,14 +46,9 @@ $nav_items = [
         <nav class="site-nav" id="menu-chinh" aria-label="Menu chính">
             <ul class="site-nav__list">
                 <?php foreach ($nav_items as $item): ?>
-                    <li>
-                        <?php if ($item['url'] !== null): ?>
-                            <a href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a>
-                        <?php else: ?>
-                            <a role="link" aria-disabled="true"><?= e($item['label']) ?></a>
-                        <?php endif; ?>
-                    </li>
+                    <li><a href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a></li>
                 <?php endforeach; ?>
+                <li class="site-nav__account"><a href="blog.php">Kiến thức</a></li>
                 <li class="site-nav__account"><a href="login.php">Đăng nhập</a></li>
                 <li class="site-nav__account"><a href="register.php">Đăng ký</a></li>
             </ul>
@@ -61,5 +58,13 @@ $nav_items = [
             <a class="site-header__login" href="login.php">Đăng nhập</a>
             <a class="button button--primary button--medium button--bold" href="register.php">Tham gia cộng đồng</a>
         </div>
+        <a class="cart-link" href="cart.php" aria-label="Giỏ hàng, 0 sản phẩm" data-cart-link>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/>
+                <circle cx="9" cy="20" r="1"/>
+                <circle cx="17" cy="20" r="1"/>
+            </svg>
+            <span class="cart-link__count" data-cart-count hidden>0</span>
+        </a>
     </div>
 </header>
