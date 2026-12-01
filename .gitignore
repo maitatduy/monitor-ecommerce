@@ -18,3 +18,6 @@ Thumbs.db
 *.log
 /public/uploads/*
 !/public/uploads/.gitkeep
+
+# Original design exports
+/figma-export/

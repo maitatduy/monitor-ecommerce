@@ -9,11 +9,11 @@ Nguồn: [Monito trên Figma](https://www.figma.com/design/CBgV4qkAQWSS3Kr5APIvI
 
 | Trang | Desktop (1440px) | Mobile (414px) |
 |---|---|---|
-| Homepage | `8:32` | `42:235` và `129:1582` |
+| Homepage | `8:32` | `129:1582` |
 | Category | `54:2541` | `108:7310` |
 | Product detail | `104:2462` | `108:8882` |
 
-Homepage có hai bản mobile. **Cần hỏi người dùng chọn bản nào trước khi làm Homepage mobile.** Phần StatusBar trong các frame mobile là giao diện điện thoại, không đưa vào website.
+Homepage mobile dùng bản `129:1582` (hero cao 623px), không dùng bản `42:235`. Phần StatusBar trong các frame mobile là giao diện điện thoại, không đưa vào website.
 
 Các phần của Homepage desktop:
 
@@ -28,6 +28,8 @@ Các phần của Homepage desktop:
 | Banner Adoption | `78:487` |
 | Pet knowledge | `98:1549` |
 | Footer | `102:1465` |
+
+Theo yêu cầu của người dùng, header không dùng nút chọn VND và ô tìm kiếm có trong Figma, kể cả icon tìm kiếm trên mobile. Giá vẫn hiển thị bằng VND.
 
 ## Component
 
@@ -79,7 +81,9 @@ Tên `danger`, `success`, `warning` và `info` được đặt cho dễ dùng. T
 
 ## Chữ
 
-Figma dùng font **SVN-Gilroy**. Không tự tải hoặc commit file font khi chưa xác nhận giấy phép. Trước khi làm giao diện, hỏi người dùng có file font được phép dùng hay muốn chọn font thay thế hỗ trợ tiếng Việt.
+Figma dùng SVN-Gilroy, nhưng website dùng **Be Vietnam Pro** với các weight 400, 500, 600 và 700. Giữ cỡ chữ và line-height theo Figma. Vì hai font có độ rộng khác nhau, vị trí xuống dòng có thể khác thiết kế.
+
+Toàn bộ chữ hiển thị trên website dùng **tiếng Việt có dấu**, gồm cả `alt`, `aria-label`, placeholder và thông báo. Dịch tự nhiên từ nội dung Figma, giữ nguyên tên thương hiệu và tên giống thú cưng thông dụng.
 
 | Style | Cỡ / line-height | Weight |
 |---|---|---|
@@ -104,3 +108,24 @@ Letter spacing của các style trên là `0`. Chữ trong hero và banner có t
 - Product Card desktop rộng 280px. Homepage có 4 cột; Category có 3 cột bên cạnh bộ lọc rộng 280px, khoảng cách giữa các cột card là 20px.
 - Danh sách thú cưng mobile có 2 cột, mỗi cột 185px, cách nhau 12px.
 - Figma chỉ có hai kích thước trên. Ở các kích thước trung gian, layout phải co giãn và không có cuộn ngang ngoài ý muốn.
+
+## Ghi chú triển khai
+
+- Hình trang trí dùng tọa độ Figma nhân với biến CSS `--u`. Hero mobile đã trừ 47px của StatusBar. Chấm trang trí được dời sang phải vì tiêu đề tiếng Việt dài hơn bản gốc.
+- `image_scale` trong dữ liệu sản phẩm là tỉ lệ ảnh so với khung ảnh của thẻ.
+- Mục menu có `url` là `null` chưa có trang đích nên đang bị vô hiệu hóa.
+- Dữ liệu hiện tại là dữ liệu mẫu. Trang Category lặp lại 8 thú cưng để đủ 15 thẻ. Trang Product detail chưa đọc `?id=`.
+- Các form có `data-demo-form` chỉ hiện thông báo và không gửi dữ liệu khi JavaScript hoạt động. Khi làm backend, phải bỏ thuộc tính này và kiểm tra dữ liệu ở server.
+- Đăng nhập và đăng ký không có trong Figma, được thiết kế theo phong cách Monito.
+
+### Cần đối chiếu với Figma
+
+| Phần | Node | Hiện trạng |
+|---|---|---|
+| Thẻ thú cưng mobile | `129:1628` | Kích thước lấy từ metadata, cỡ chữ suy ra từ chiều cao dòng |
+| Banner giữa trang, mobile | `129:1742` | Vị trí dựa trên metadata, màu và hình nền là tạm |
+| Category | `54:2541`, `108:7310` | Vị trí chính lấy từ metadata, màu và bo góc dựa trên ảnh desktop. Màu trong bộ lọc và hình nền banner desktop là ước lượng, banner mobile là tạm |
+| Product detail | `104:2462`, `108:8882` | Vị trí chính lấy từ metadata, màu và bo góc dựa trên ảnh desktop. Thiếu ảnh Shiba, ảnh khách hàng và một số icon |
+| Footer | `102:1465`, `129:1781` | Desktop đo từ ảnh, mobile là tạm. Thiếu icon mạng xã hội |
+| Banner Adoption | `78:487` | Chưa làm |
+| Pet knowledge | `98:1549` | Chưa làm, mới có ảnh và thông số của một thẻ |
