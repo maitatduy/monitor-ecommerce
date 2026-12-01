@@ -5,22 +5,28 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/queries.php';
 
-require_local_access();
+$user = require_login();
 
 $page_title = 'Đơn hàng của tôi - Monito';
 $page_description = 'Danh sách đơn hàng tại Monito.';
 $page_styles = ['shop.css'];
 $account_page = 'orders';
-$orders = get_orders(DEMO_USER_ID);
+$orders = get_orders($user['id']);
 
 require __DIR__ . '/../includes/partials/header.php';
 ?>
 <main class="page" id="noi-dung">
     <div class="container shop-page">
         <div class="page-heading"><h1>Đơn hàng của tôi</h1></div>
-        <p class="form-message">Đây là các đơn hàng mẫu. Đơn đặt thử không xuất hiện trong danh sách này.</p>
         <div class="account-layout">
             <?php require __DIR__ . '/../includes/partials/account-nav.php'; ?>
+            <?php if ($orders === []): ?>
+                <div class="empty-state">
+                    <h2>Bạn chưa có đơn hàng</h2>
+                    <p>Đơn đặt thử không được lưu vào tài khoản.</p>
+                    <a class="button button--primary" href="products.php">Xem sản phẩm</a>
+                </div>
+            <?php else: ?>
             <ul class="order-list">
                 <?php foreach ($orders as $order): ?>
                     <li class="shop-panel">
@@ -36,6 +42,7 @@ require __DIR__ . '/../includes/partials/header.php';
                     </li>
                 <?php endforeach; ?>
             </ul>
+            <?php endif; ?>
         </div>
     </div>
 </main>

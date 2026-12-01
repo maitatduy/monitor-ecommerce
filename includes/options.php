@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-const DEMO_USER_ID = 2;
-
 const PET_GENDERS = [
     'male' => 'Đực',
     'female' => 'Cái',

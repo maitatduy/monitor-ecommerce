@@ -1401,3 +1401,28 @@ button.button--outline:not(:disabled):hover {
 .order-status--cancelled::before {
     background: var(--color-neutral-40);
 }
+
+.form-message--error {
+    background: #fdeceb;
+    color: #8c1d18;
+}
+
+.form-message--success {
+    background: #e7f7eb;
+    color: #14532d;
+}
+
+input.input[readonly] {
+    background: var(--color-neutral-10);
+}
+
+.site-nav__logout {
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    color: var(--color-primary);
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}

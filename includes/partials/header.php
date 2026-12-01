@@ -1,4 +1,5 @@
 <?php
+$signed_in_user = current_user();
 $nav_items = [
     ['label' => 'Trang chủ', 'url' => 'index.php'],
     ['label' => 'Thú cưng', 'url' => 'category.php'],
@@ -49,14 +50,32 @@ $nav_items = [
                     <li><a href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a></li>
                 <?php endforeach; ?>
                 <li class="site-nav__account"><a href="blog.php">Kiến thức</a></li>
-                <li class="site-nav__account"><a href="login.php">Đăng nhập</a></li>
-                <li class="site-nav__account"><a href="register.php">Đăng ký</a></li>
+                <?php if ($signed_in_user === null): ?>
+                    <li class="site-nav__account"><a href="login.php">Đăng nhập</a></li>
+                    <li class="site-nav__account"><a href="register.php">Đăng ký</a></li>
+                <?php else: ?>
+                    <li class="site-nav__account"><a href="account.php">Tài khoản</a></li>
+                    <li class="site-nav__account">
+                        <form method="post" action="logout.php">
+                            <?= csrf_field() ?>
+                            <button class="site-nav__logout" type="submit">Đăng xuất</button>
+                        </form>
+                    </li>
+                <?php endif; ?>
             </ul>
         </nav>
 
         <div class="site-header__actions">
-            <a class="site-header__login" href="login.php">Đăng nhập</a>
-            <a class="button button--primary button--medium button--bold" href="register.php">Tham gia cộng đồng</a>
+            <?php if ($signed_in_user === null): ?>
+                <a class="site-header__login" href="login.php">Đăng nhập</a>
+                <a class="button button--primary button--medium button--bold" href="register.php">Tham gia cộng đồng</a>
+            <?php else: ?>
+                <a class="site-header__login" href="account.php">Tài khoản</a>
+                <form method="post" action="logout.php">
+                    <?= csrf_field() ?>
+                    <button class="button button--outline button--medium button--bold" type="submit">Đăng xuất</button>
+                </form>
+            <?php endif; ?>
         </div>
         <a class="cart-link" href="cart.php" aria-label="Giỏ hàng, 0 sản phẩm" data-cart-link>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

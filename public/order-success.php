@@ -16,7 +16,7 @@ require __DIR__ . '/../includes/partials/header.php';
         <h1>Cảm ơn bạn!</h1>
         <p>Bạn đã hoàn tất bước đặt hàng thử. Đây là bản mẫu nên đơn hàng chưa được tạo.</p>
         <div class="button-group">
-            <a class="button button--outline" href="orders.php">Xem đơn mẫu</a>
+            <a class="button button--outline" href="index.php">Về trang chủ</a>
             <a class="button button--primary" href="products.php">Mua tiếp</a>
         </div>
     </section>

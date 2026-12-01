@@ -31,6 +31,7 @@ public/            Web root, mỗi trang là một file PHP
 includes/          Nằm ngoài web root
   config.php       Đọc cấu hình từ biến môi trường
   db.php           Tạo kết nối PDO
+  auth.php         Phiên đăng nhập, phân quyền, CSRF và giới hạn đăng nhập
   functions.php    Hàm dùng chung và xử lý lỗi hệ thống
   options.php      Giới tính, màu, kích thước, thanh toán, trạng thái đơn
   queries.php      Các truy vấn dùng chung
@@ -52,6 +53,8 @@ docs/DESIGN.md     Design token và node ID Figma
 - Mọi giá trị động trong SQL đi qua prepared statement. Tên cột và chiều sắp xếp phải lấy từ danh sách cho phép.
 - Escape dữ liệu theo đúng ngữ cảnh. Với HTML, dùng `e()` bọc `htmlspecialchars($value, ENT_QUOTES, 'UTF-8')`.
 - Kiểm tra input ở server. Form thay đổi dữ liệu dùng POST và CSRF token.
+- Trang cần đăng nhập gọi `require_login()`. Trang admin, trừ trang đăng nhập, gọi `require_admin()` trước khi đọc hoặc ghi dữ liệu. Dữ liệu của khách phải được lọc theo ID người đang đăng nhập.
+- Form POST dùng `csrf_field()` và kiểm tra `is_valid_csrf()` trước khi thay đổi dữ liệu.
 - Mật khẩu dùng `password_hash()` và `password_verify()`. Gọi `session_regenerate_id(true)` sau khi đăng nhập.
 - Không commit `.env`, mật khẩu hay token. Không hiển thị lỗi PDO cho người dùng.
 
@@ -84,6 +87,24 @@ C:\xampp\mysql\bin\mysql.exe -h 127.0.0.1 -u root --default-character-set=utf8mb
 ```
 
 Dùng `<` để quá trình nhập dừng ở lỗi đầu tiên. Không dùng `source` vì lệnh này có thể chạy tiếp sau khi gặp lỗi. Mọi dòng trong `seed.sql` phải có `id` cố định.
+
+### Cập nhật database đang có
+
+Bản cài mới từ `schema.sql` đã có đủ các bảng nên không cần chạy các file trong `database/updates`. Với database đã cài trước đó, chạy từng file còn thiếu theo thứ tự ngày trong cmd, mỗi file chỉ chạy một lần:
+
+```
+C:\xampp\mysql\bin\mysql.exe -h 127.0.0.1 -u root --default-character-set=utf8mb4 monito < database\updates\2026-12-01-add-login-attempts.sql
+```
+
+### Tạo tài khoản admin
+
+Không có mật khẩu admin mặc định. Chạy lệnh sau trong terminal riêng, rồi tự nhập email và mật khẩu. Script cũng dùng được để đặt lại mật khẩu hoặc cấp quyền admin cho tài khoản đã có:
+
+```
+C:\xampp\php\php.exe database\create-admin.php
+```
+
+Mật khẩu hiện trên màn hình khi nhập. Không nhập mật khẩu vào khung chat hoặc truyền mật khẩu qua tham số dòng lệnh.
 
 Kết nối mặc định là `root` không mật khẩu của XAMPP, chỉ dùng trên máy phát triển. Khi đưa lên server, tạo tài khoản database riêng và đặt các biến môi trường `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
 

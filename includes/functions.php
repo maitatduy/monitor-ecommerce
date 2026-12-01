@@ -2,7 +2,12 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/auth.php';
+
 date_default_timezone_set('Asia/Ho_Chi_Minh');
+
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
 
 set_exception_handler(function (Throwable $exception): void {
     error_log(sprintf(
@@ -73,6 +78,20 @@ function get_text(string $name): string
     return is_string($value) && mb_check_encoding($value, 'UTF-8') ? trim($value) : '';
 }
 
+function post_text(string $name): string
+{
+    $value = $_POST[$name] ?? null;
+
+    return is_string($value) && mb_check_encoding($value, 'UTF-8') ? trim($value) : '';
+}
+
+function post_password(string $name): string
+{
+    $value = $_POST[$name] ?? null;
+
+    return is_string($value) && !str_contains($value, "\0") && mb_check_encoding($value, 'UTF-8') ? $value : '';
+}
+
 function get_choices(string $name, array $allowed): array
 {
     $values = filter_input(INPUT_GET, $name, FILTER_DEFAULT, FILTER_REQUIRE_ARRAY);
@@ -103,12 +122,4 @@ function show_not_found(string $message): never
 function require_id(): int
 {
     return get_number('id') ?? show_error(400, 'Đường dẫn không hợp lệ', 'Mã trong đường dẫn không hợp lệ.');
-}
-
-function require_local_access(): void
-{
-    if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
-        http_response_code(403);
-        exit('Trang này chỉ mở được trên máy phát triển.');
-    }
 }
