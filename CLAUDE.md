@@ -10,8 +10,8 @@ Website bán thú cưng và phụ kiện. Trả lời người dùng bằng ti�
 
 ## Công nghệ
 
-- PHP 8.2 trở lên, PHP thuần, không framework.
-- MariaDB 10.4 trong XAMPP 8.2, truy cập qua PDO (`pdo_mysql`). Không dùng cú pháp chỉ có ở MySQL 8.
+- PHP 8.3 của XAMPP, PHP thuần, không framework.
+- MariaDB 10.11 của XAMPP, truy cập qua PDO (`pdo_mysql`). Không dùng cú pháp chỉ có ở MySQL 8.
 - HTML, CSS thuần và JavaScript thuần, không cần bước build.
 
 ## Cấu trúc dự kiến
@@ -21,8 +21,11 @@ Chỉ tạo thư mục hoặc file khi cần dùng đến.
 ```
 public/            Web root, mỗi trang là một file PHP
   index.php        Trang chủ
-  category.php     Danh sách và bộ lọc
-  product.php      Chi tiết, nhận ?id=
+  category.php     Danh sách thú cưng
+  product.php      Chi tiết thú cưng, hiện dùng một trang mẫu
+  products.php     Danh sách sản phẩm, có tìm kiếm, lọc và sắp xếp
+  accessory.php    Chi tiết sản phẩm, nhận ?id=
+  cart.php         Giỏ hàng, sau đó đến checkout.php và order-success.php
   admin/           Các trang quản trị
   assets/          css, js, images, fonts
 includes/          Nằm ngoài web root
