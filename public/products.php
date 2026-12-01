@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
 
 $page_title = 'Sản phẩm - Monito';
 $page_description = 'Thức ăn, đồ chơi và phụ kiện cho thú cưng.';
@@ -14,20 +14,11 @@ $breadcrumbs = [
 ];
 
 $keyword = get_text('q');
-$selected_category = get_text('category');
+$selected_category = get_number('category');
 $sort = get_text('sort');
-
-$filtered_products = array_filter(
-    $products,
-    fn (array $product): bool => ($keyword === '' || mb_stripos($product['name'], $keyword, 0, 'UTF-8') !== false)
-        && ($selected_category === '' || $product['category'] === $selected_category)
-);
-
-if ($sort === 'price_asc') {
-    uasort($filtered_products, fn (array $a, array $b): int => $a['price'] <=> $b['price']);
-} elseif ($sort === 'price_desc') {
-    uasort($filtered_products, fn (array $a, array $b): int => $b['price'] <=> $a['price']);
-}
+$sort = array_key_exists($sort, PRICE_SORTS) ? $sort : '';
+$products = get_products($keyword, $selected_category, $sort);
+$categories = get_categories('product');
 
 require __DIR__ . '/../includes/partials/header.php';
 ?>
@@ -36,7 +27,7 @@ require __DIR__ . '/../includes/partials/header.php';
         <?php require __DIR__ . '/../includes/partials/breadcrumb.php'; ?>
         <div class="page-heading">
             <h1>Sản phẩm cho thú cưng</h1>
-            <p><?= e(count($filtered_products)) ?> sản phẩm</p>
+            <p><?= e(count($products)) ?> sản phẩm</p>
         </div>
 
         <form class="product-filter" method="get">
@@ -49,9 +40,7 @@ require __DIR__ . '/../includes/partials/header.php';
                 <select class="input" id="product-category" name="category">
                     <option value="">Tất cả</option>
                     <?php foreach ($categories as $category): ?>
-                        <?php if ($category['type'] === 'product'): ?>
-                            <option value="<?= e($category['name']) ?>"<?= $category['name'] === $selected_category ? ' selected' : '' ?>><?= e($category['name']) ?></option>
-                        <?php endif; ?>
+                        <option value="<?= e($category['id']) ?>"<?= $category['id'] === $selected_category ? ' selected' : '' ?>><?= e($category['name']) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -66,10 +55,10 @@ require __DIR__ . '/../includes/partials/header.php';
             <button class="button button--primary" type="submit">Áp dụng</button>
         </form>
 
-        <?php if ($filtered_products !== []): ?>
+        <?php if ($products !== []): ?>
             <h2 class="visually-hidden">Danh sách sản phẩm</h2>
             <div class="card-grid">
-                <?php foreach ($filtered_products as $product_id => $product): ?>
+                <?php foreach ($products as $product): ?>
                     <?php require __DIR__ . '/../includes/partials/product-card.php'; ?>
                 <?php endforeach; ?>
             </div>

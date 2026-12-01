@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
 
+require_local_access();
+
 $page_title = 'Đăng nhập';
 
 require __DIR__ . '/../../includes/admin/head.php';

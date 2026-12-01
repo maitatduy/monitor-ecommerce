@@ -3,15 +3,11 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
 
-$id = get_id();
+require_local_access();
 
-if ($id === null || !array_key_exists($id, $orders)) {
-    show_not_found('Đơn hàng này không tồn tại.');
-}
-
-$order = $orders[$id];
+$order = get_order(require_id(), DEMO_USER_ID) ?? show_not_found('Đơn hàng này không tồn tại.');
 $page_title = 'Đơn ' . $order['code'] . ' - Monito';
 $page_description = 'Chi tiết đơn hàng tại Monito.';
 $page_styles = ['shop.css'];
@@ -24,7 +20,7 @@ require __DIR__ . '/../includes/partials/header.php';
     <div class="container shop-page">
         <div class="page-heading">
             <h1>Đơn <?= e($order['code']) ?></h1>
-            <span class="order-status order-status--<?= e($order['status']) ?>"><?= e($order_statuses[$order['status']]) ?></span>
+            <span class="order-status order-status--<?= e($order['status']) ?>"><?= e(ORDER_STATUSES[$order['status']]) ?></span>
         </div>
         <p class="form-message">Đây là đơn hàng mẫu.</p>
         <div class="account-layout">
@@ -37,12 +33,12 @@ require __DIR__ . '/../includes/partials/header.php';
                 <section class="shop-panel" aria-labelledby="thong-tin-don">
                     <h2 id="thong-tin-don">Thông tin nhận hàng</h2>
                     <dl class="info-list">
-                        <div><dt>Ngày đặt</dt><dd><?= e($order['date']) ?></dd></div>
-                        <div><dt>Người nhận</dt><dd><?= e($order['customer']) ?></dd></div>
+                        <div><dt>Ngày đặt</dt><dd><?= e(format_date($order['created_at'])) ?></dd></div>
+                        <div><dt>Người nhận</dt><dd><?= e($order['customer_name']) ?></dd></div>
                         <div><dt>Số điện thoại</dt><dd><?= e($order['phone']) ?></dd></div>
                         <div><dt>Địa chỉ</dt><dd><?= e($order['address']) ?></dd></div>
-                        <div><dt>Thanh toán</dt><dd><?= e($payment_methods[$order['payment']]) ?></dd></div>
-                        <?php if ($order['note'] !== ''): ?>
+                        <div><dt>Thanh toán</dt><dd><?= e(PAYMENT_METHODS[$order['payment_method']]) ?></dd></div>
+                        <?php if ($order['note'] !== null): ?>
                             <div><dt>Ghi chú</dt><dd><?= e($order['note']) ?></dd></div>
                         <?php endif; ?>
                     </dl>

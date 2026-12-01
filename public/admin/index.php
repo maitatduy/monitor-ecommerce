@@ -3,19 +3,19 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/admin/data.php';
+require_once __DIR__ . '/../../includes/queries.php';
+
+require_local_access();
 
 $page_title = 'Tổng quan';
 $admin_page = 'dashboard';
-$new_contacts = array_filter($contacts, fn (array $contact): bool => $contact['status'] === 'new');
-
-$pending_orders = array_filter($orders, fn (array $order): bool => $order['status'] === 'pending');
+$new_contacts = fetch_all("SELECT * FROM contacts WHERE status = 'new' ORDER BY created_at DESC, id DESC LIMIT 5");
 
 $stats = [
-    ['label' => 'Đơn chờ xác nhận', 'value' => count($pending_orders), 'url' => 'orders.php'],
-    ['label' => 'Thú cưng', 'value' => count($pets), 'url' => 'pets.php'],
-    ['label' => 'Sản phẩm', 'value' => count($products), 'url' => 'products.php'],
-    ['label' => 'Liên hệ mới', 'value' => count($new_contacts), 'url' => 'contacts.php'],
+    ['label' => 'Đơn chờ xác nhận', 'value' => fetch_count("SELECT COUNT(*) FROM orders WHERE status = 'pending'"), 'url' => 'orders.php'],
+    ['label' => 'Thú cưng', 'value' => count_pets(), 'url' => 'pets.php'],
+    ['label' => 'Sản phẩm', 'value' => fetch_count('SELECT COUNT(*) FROM products'), 'url' => 'products.php'],
+    ['label' => 'Liên hệ mới', 'value' => fetch_count("SELECT COUNT(*) FROM contacts WHERE status = 'new'"), 'url' => 'contacts.php'],
 ];
 
 require __DIR__ . '/../../includes/admin/header.php';
@@ -40,9 +40,9 @@ require __DIR__ . '/../../includes/admin/header.php';
             <a class="admin-link" href="pets.php">Xem tất cả</a>
         </div>
         <ul class="admin-list">
-            <?php foreach (array_slice($pets, 0, 4) as $pet): ?>
+            <?php foreach (get_pets(limit: 4) as $pet): ?>
                 <li>
-                    <img class="admin-thumb" src="../assets/images/pets/<?= e($pet['image']) ?>" width="48" height="48" alt="">
+                    <img class="admin-thumb" src="../<?= e(image_url('pets', $pet['image'])) ?>" width="48" height="48" alt="">
                     <div class="admin-list__text">
                         <strong><?= e($pet['name']) ?></strong>
                         <span><?= e($pet['code']) ?></span>
@@ -63,9 +63,9 @@ require __DIR__ . '/../../includes/admin/header.php';
                 <li>
                     <div class="admin-list__text">
                         <strong><?= e($contact['subject']) ?></strong>
-                        <span><?= e($contact['name']) ?></span>
+                        <span><?= e($contact['full_name']) ?></span>
                     </div>
-                    <span class="admin-muted"><?= e($contact['date']) ?></span>
+                    <span class="admin-muted"><?= e(format_date($contact['created_at'])) ?></span>
                 </li>
             <?php endforeach; ?>
         </ul>

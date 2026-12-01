@@ -3,22 +3,25 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/admin/data.php';
+require_once __DIR__ . '/../../includes/queries.php';
 
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+require_local_access();
 
-if ($id === false) {
+$is_edit = filter_has_var(INPUT_GET, 'id');
+$id = get_number('id');
+
+if ($is_edit && $id === null) {
     http_response_code(400);
     exit('Mã bài viết không hợp lệ.');
 }
 
-if ($id !== null && !array_key_exists($id, $posts)) {
+$post = $is_edit ? fetch_one('SELECT * FROM posts WHERE id = :id', ['id' => $id]) : ['title' => '', 'excerpt' => '', 'content' => '', 'image' => null, 'status' => 'draft'];
+
+if ($post === null) {
     http_response_code(404);
     exit('Không tìm thấy bài viết.');
 }
 
-$is_edit = $id !== null;
-$post = $is_edit ? $posts[$id] : ['title' => '', 'excerpt' => '', 'content' => '', 'status' => 'draft'];
 $page_title = $is_edit ? 'Sửa bài viết' : 'Thêm bài viết';
 $admin_page = 'posts';
 
@@ -45,7 +48,7 @@ require __DIR__ . '/../../includes/admin/header.php';
     <div class="field">
         <label for="post-image">Ảnh đại diện</label>
         <div class="admin-image-field">
-            <img src="../assets/images/placeholder.svg" width="120" height="120" alt="Ảnh xem trước" id="post-image-preview">
+            <img src="../<?= e(image_url('blog', $post['image'])) ?>" width="120" height="120" alt="Ảnh xem trước" id="post-image-preview">
             <input id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input="post-image-preview">
         </div>
     </div>

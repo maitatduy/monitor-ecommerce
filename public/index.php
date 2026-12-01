@@ -3,12 +3,15 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
 
 $page_title = 'Monito - Thú cưng và phụ kiện';
 $page_description = 'Monito có nhiều thú cưng đáng yêu cùng thức ăn, đồ chơi và phụ kiện.';
 $page_styles = ['shop.css'];
-$published_posts = array_filter($posts, fn (array $post): bool => $post['status'] === 'published');
+$pets = get_pets(limit: 8);
+$products = array_slice(get_products(), 0, 8);
+$brands = get_brands();
+$posts = get_published_posts(3);
 
 require __DIR__ . '/../includes/partials/header.php';
 ?>
@@ -90,7 +93,7 @@ require __DIR__ . '/../includes/partials/header.php';
             </a>
         </div>
         <div class="card-grid">
-            <?php foreach ($products as $product_id => $product): ?>
+            <?php foreach ($products as $product): ?>
                 <?php require __DIR__ . '/../includes/partials/product-card.php'; ?>
             <?php endforeach; ?>
         </div>
@@ -107,7 +110,7 @@ require __DIR__ . '/../includes/partials/header.php';
         <ul class="brands__list">
             <?php foreach ($brands as $brand): ?>
                 <li>
-                    <img src="assets/images/brands/<?= e($brand['image']) ?>" width="<?= e($brand['width']) ?>" height="<?= e($brand['height']) ?>" alt="<?= e($brand['name']) ?>" loading="lazy">
+                    <img src="assets/images/brands/<?= e($brand['image']) ?>" width="<?= e($brand['image_width']) ?>" height="<?= e($brand['image_height']) ?>" alt="<?= e($brand['name']) ?>" loading="lazy">
                 </li>
             <?php endforeach; ?>
         </ul>
@@ -125,7 +128,7 @@ require __DIR__ . '/../includes/partials/header.php';
             </a>
         </div>
         <div class="post-grid">
-            <?php foreach (array_slice($published_posts, 0, 3, true) as $post_id => $post): ?>
+            <?php foreach ($posts as $post): ?>
                 <?php require __DIR__ . '/../includes/partials/post-card.php'; ?>
             <?php endforeach; ?>
         </div>

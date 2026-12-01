@@ -57,6 +57,10 @@ if (password && passwordConfirmation) {
     passwordConfirmation.addEventListener('input', checkPasswords);
 }
 
+document.querySelectorAll('[data-auto-submit]').forEach((field) => {
+    field.addEventListener('change', () => field.form.requestSubmit());
+});
+
 document.querySelectorAll('[data-demo-form]').forEach((form) => {
     const message = form.querySelector('.form-message');
 

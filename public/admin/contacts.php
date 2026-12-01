@@ -3,10 +3,14 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/admin/data.php';
+require_once __DIR__ . '/../../includes/queries.php';
+
+require_local_access();
 
 $page_title = 'Liên hệ và nhận tin';
 $admin_page = 'contacts';
+$contacts = fetch_all('SELECT * FROM contacts ORDER BY created_at DESC, id DESC');
+$subscribers = fetch_all('SELECT * FROM subscribers ORDER BY created_at DESC, id DESC');
 
 require __DIR__ . '/../../includes/admin/header.php';
 ?>
@@ -32,7 +36,7 @@ require __DIR__ . '/../../includes/admin/header.php';
                 <tr>
                     <td data-label="Người gửi">
                         <div>
-                            <strong><?= e($contact['name']) ?></strong>
+                            <strong><?= e($contact['full_name']) ?></strong>
                             <p class="admin-muted"><?= e($contact['email']) ?></p>
                         </div>
                     </td>
@@ -49,10 +53,10 @@ require __DIR__ . '/../../includes/admin/header.php';
                             <span class="admin-status admin-status--active">Đã trả lời</span>
                         <?php endif; ?>
                     </td>
-                    <td data-label="Ngày gửi"><?= e($contact['date']) ?></td>
+                    <td data-label="Ngày gửi"><?= e(format_date($contact['created_at'])) ?></td>
                     <td data-label="Thao tác">
                         <div class="admin-actions">
-                            <button class="admin-link admin-link--danger" type="button" data-delete="Liên hệ của <?= e($contact['name']) ?>" aria-label="Xóa liên hệ của <?= e($contact['name']) ?>">Xóa</button>
+                            <button class="admin-link admin-link--danger" type="button" data-delete="Liên hệ của <?= e($contact['full_name']) ?>" aria-label="Xóa liên hệ của <?= e($contact['full_name']) ?>">Xóa</button>
                         </div>
                     </td>
                 </tr>
@@ -69,7 +73,7 @@ require __DIR__ . '/../../includes/admin/header.php';
             <li>
                 <div class="admin-list__text">
                     <strong><?= e($subscriber['email']) ?></strong>
-                    <span>Đăng ký ngày <?= e($subscriber['date']) ?></span>
+                    <span>Đăng ký ngày <?= e(format_date($subscriber['created_at'])) ?></span>
                 </div>
                 <button class="admin-link admin-link--danger" type="button" data-delete="<?= e($subscriber['email']) ?>" aria-label="Xóa <?= e($subscriber['email']) ?>">Xóa</button>
             </li>

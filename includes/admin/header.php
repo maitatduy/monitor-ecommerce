@@ -37,4 +37,4 @@ require __DIR__ . '/head.php';
     </div>
 </aside>
 <main class="admin-main" id="noi-dung">
-    <p class="admin-notice">Đây là giao diện mẫu. Dữ liệu chưa được lưu và trang chưa có phân quyền.</p>
+    <p class="admin-notice">Dữ liệu được đọc từ database. Chức năng thêm, sửa, xóa và phân quyền chưa hoàn thiện.</p>

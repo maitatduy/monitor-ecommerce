@@ -3,15 +3,11 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
 
-$id = get_id();
+$id = require_id();
+$detail = get_product($id) ?? show_not_found('Sản phẩm này không tồn tại hoặc đã ngừng bán.');
 
-if ($id === null || !array_key_exists($id, $products)) {
-    show_not_found('Sản phẩm này không tồn tại hoặc đã ngừng bán.');
-}
-
-$detail = $products[$id];
 $page_title = $detail['name'] . ' - Monito';
 $page_description = 'Thông tin chi tiết về ' . $detail['name'] . '.';
 $page_styles = ['shop.css'];
@@ -21,10 +17,6 @@ $breadcrumbs = [
     ['label' => $detail['name'], 'url' => null],
 ];
 
-$related_products = $products;
-unset($related_products[$id]);
-$related_products = array_slice($related_products, 0, 4, true);
-
 require __DIR__ . '/../includes/partials/header.php';
 ?>
 <main class="page" id="noi-dung">
@@ -33,7 +25,7 @@ require __DIR__ . '/../includes/partials/header.php';
 
         <article class="accessory">
             <div class="accessory__image">
-                <img src="assets/images/products/<?= e($detail['image']) ?>" width="560" height="560" alt="<?= e($detail['alt']) ?>" style="--image-scale: <?= e($detail['image_scale']) ?>">
+                <img src="<?= e(image_url('products', $detail['image'])) ?>" width="560" height="560" alt="<?= e($detail['image_alt']) ?>" style="--image-scale: <?= e($detail['image_scale']) ?>">
             </div>
             <div class="accessory__info">
                 <p class="text-muted"><?= e($detail['category']) ?></p>
@@ -42,10 +34,12 @@ require __DIR__ . '/../includes/partials/header.php';
                 <?php if ($detail['size'] !== null): ?>
                     <p>Khối lượng: <strong><?= e($detail['size']) ?></strong></p>
                 <?php endif; ?>
-                <p class="card__gift">
-                    <img src="assets/images/icons/gift.svg" alt="">
-                    <span><?= e($detail['gift']) ?></span>
-                </p>
+                <?php if ($detail['gift'] !== null): ?>
+                    <p class="card__gift">
+                        <img src="assets/images/icons/gift.svg" alt="">
+                        <span><?= e($detail['gift']) ?></span>
+                    </p>
+                <?php endif; ?>
                 <div class="accessory__buy">
                     <div class="field">
                         <label for="quantity">Số lượng</label>
@@ -62,7 +56,7 @@ require __DIR__ . '/../includes/partials/header.php';
                 <h2 class="section__title" id="san-pham-khac">Sản phẩm khác</h2>
             </div>
             <div class="card-grid">
-                <?php foreach ($related_products as $product_id => $product): ?>
+                <?php foreach (get_related_products($id) as $product): ?>
                     <?php require __DIR__ . '/../includes/partials/product-card.php'; ?>
                 <?php endforeach; ?>
             </div>

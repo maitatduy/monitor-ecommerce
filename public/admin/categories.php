@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/admin/data.php';
+require_once __DIR__ . '/../../includes/queries.php';
+
+require_local_access();
 
 $page_title = 'Danh mục và thương hiệu';
 $admin_page = 'categories';
@@ -21,14 +23,14 @@ require __DIR__ . '/../../includes/admin/header.php';
             <button class="button button--primary button--medium" type="button" data-dialog-open="category-dialog" data-dialog-title="Thêm danh mục">Thêm danh mục</button>
         </div>
         <ul class="admin-list">
-            <?php foreach ($categories as $category): ?>
+            <?php foreach (get_categories() as $category): ?>
                 <li>
                     <div class="admin-list__text">
                         <strong><?= e($category['name']) ?></strong>
                         <span><?= $category['type'] === 'pet' ? 'Thú cưng' : 'Sản phẩm' ?></span>
                     </div>
                     <div class="admin-actions">
-                        <button class="admin-link" type="button" data-dialog-open="category-dialog" data-dialog-title="Sửa danh mục" data-values="<?= e(json_encode($category, JSON_THROW_ON_ERROR)) ?>" aria-label="Sửa <?= e($category['name']) ?>">Sửa</button>
+                        <button class="admin-link" type="button" data-dialog-open="category-dialog" data-dialog-title="Sửa danh mục" data-values="<?= e(json_encode(['name' => $category['name'], 'type' => $category['type']], JSON_THROW_ON_ERROR)) ?>" aria-label="Sửa <?= e($category['name']) ?>">Sửa</button>
                         <button class="admin-link admin-link--danger" type="button" data-delete="<?= e($category['name']) ?>" aria-label="Xóa <?= e($category['name']) ?>">Xóa</button>
                     </div>
                 </li>
@@ -42,7 +44,7 @@ require __DIR__ . '/../../includes/admin/header.php';
             <button class="button button--primary button--medium" type="button" data-dialog-open="brand-dialog" data-dialog-title="Thêm thương hiệu">Thêm thương hiệu</button>
         </div>
         <ul class="admin-list">
-            <?php foreach ($brands as $brand): ?>
+            <?php foreach (get_brands() as $brand): ?>
                 <li>
                     <img class="admin-thumb admin-thumb--contain" src="../assets/images/brands/<?= e($brand['image']) ?>" width="48" height="48" alt="">
                     <div class="admin-list__text"><strong><?= e($brand['name']) ?></strong></div>

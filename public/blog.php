@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
 
 $page_title = 'Kiến thức thú cưng - Monito';
 $page_description = 'Các bài viết về đặc điểm và cách chăm sóc thú cưng.';
@@ -12,7 +12,7 @@ $breadcrumbs = [
     ['label' => 'Trang chủ', 'url' => 'index.php'],
     ['label' => 'Kiến thức', 'url' => null],
 ];
-$published_posts = array_filter($posts, fn (array $post): bool => $post['status'] === 'published');
+$posts = get_published_posts();
 
 require __DIR__ . '/../includes/partials/header.php';
 ?>
@@ -25,7 +25,7 @@ require __DIR__ . '/../includes/partials/header.php';
         </div>
         <h2 class="visually-hidden">Danh sách bài viết</h2>
         <div class="post-grid">
-            <?php foreach ($published_posts as $post_id => $post): ?>
+            <?php foreach ($posts as $post): ?>
                 <?php require __DIR__ . '/../includes/partials/post-card.php'; ?>
             <?php endforeach; ?>
         </div>
