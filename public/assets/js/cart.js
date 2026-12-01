@@ -1,4 +1,4 @@
-const cartStorageKey = 'monito_cart';
+const cartStorageKey = 'monito_cart_v2';
 const maxQuantity = 99;
 const productDataElement = document.getElementById('product-data');
 const cartProducts = productDataElement ? JSON.parse(productDataElement.textContent) : null;

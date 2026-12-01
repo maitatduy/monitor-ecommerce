@@ -3,26 +3,29 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/admin/data.php';
+require_once __DIR__ . '/../../includes/queries.php';
 
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+require_local_access();
 
-if ($id === false) {
+$is_edit = filter_has_var(INPUT_GET, 'id');
+$id = get_number('id');
+
+if ($is_edit && $id === null) {
     http_response_code(400);
     exit('Mã sản phẩm không hợp lệ.');
 }
 
-if ($id !== null && !array_key_exists($id, $products)) {
+$product = $is_edit ? get_product($id) : ['name' => '', 'category_id' => null, 'brand_id' => null, 'size' => '', 'price' => '', 'gift' => '', 'image' => null];
+
+if ($product === null) {
     http_response_code(404);
     exit('Không tìm thấy sản phẩm.');
 }
 
-$is_edit = $id !== null;
-$product = $is_edit ? $products[$id] : ['name' => '', 'category' => '', 'size' => '', 'price' => '', 'gift' => '', 'image' => null];
 $page_title = $is_edit ? 'Sửa sản phẩm' : 'Thêm sản phẩm';
 $admin_page = 'products';
-$image_url = $product['image'] !== null ? '../assets/images/products/' . $product['image'] : '../assets/images/placeholder.svg';
-$product_categories = array_filter($categories, fn (array $category): bool => $category['type'] === 'product');
+$image_url = '../' . image_url('products', $product['image']);
+$product_categories = get_categories('product');
 
 require __DIR__ . '/../../includes/admin/header.php';
 ?>
@@ -39,19 +42,19 @@ require __DIR__ . '/../../includes/admin/header.php';
         </div>
         <div class="field">
             <label for="product-category">Danh mục</label>
-            <select class="input" id="product-category" name="category" required>
+            <select class="input" id="product-category" name="category_id" required>
                 <option value="">Chọn danh mục</option>
                 <?php foreach ($product_categories as $category): ?>
-                    <option<?= $category['name'] === $product['category'] ? ' selected' : '' ?>><?= e($category['name']) ?></option>
+                    <option value="<?= e($category['id']) ?>"<?= $category['id'] === $product['category_id'] ? ' selected' : '' ?>><?= e($category['name']) ?></option>
                 <?php endforeach; ?>
             </select>
         </div>
         <div class="field">
             <label for="product-brand">Thương hiệu</label>
-            <select class="input" id="product-brand" name="brand">
+            <select class="input" id="product-brand" name="brand_id">
                 <option value="">Không chọn</option>
-                <?php foreach ($brands as $brand): ?>
-                    <option><?= e($brand['name']) ?></option>
+                <?php foreach (get_brands() as $brand): ?>
+                    <option value="<?= e($brand['id']) ?>"<?= $brand['id'] === $product['brand_id'] ? ' selected' : '' ?>><?= e($brand['name']) ?></option>
                 <?php endforeach; ?>
             </select>
         </div>

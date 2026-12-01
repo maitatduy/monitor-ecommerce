@@ -3,73 +3,74 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
 
-$page_title = 'Shiba Inu Sepia - Monito';
-$page_description = 'Thông tin chi tiết về bé Shiba Inu Sepia tại Monito.';
+$id = require_id();
+$detail = get_pet($id) ?? show_not_found('Bé thú cưng này không tồn tại hoặc đã có chủ mới.');
+
+$page_title = $detail['name'] . ' - Monito';
+$page_description = 'Thông tin chi tiết về bé ' . $detail['name'] . ' tại Monito.';
 $page_styles = ['product.css'];
 
 $breadcrumbs = [
     ['label' => 'Trang chủ', 'url' => 'index.php'],
-    ['label' => 'Chó', 'url' => null],
-    ['label' => 'Chó lớn', 'url' => null],
-    ['label' => 'Shiba Inu Sepia', 'url' => null],
+    ['label' => 'Thú cưng', 'url' => 'category.php'],
+    ['label' => $detail['name'], 'url' => null],
 ];
 
-$detail = [
-    'sku' => '#1000078',
-    'name' => 'Shiba Inu Sepia',
-    'price' => 34000000,
-    'attributes' => [
-        'Mã' => ['#1000078'],
-        'Giới tính' => ['Cái'],
-        'Tuổi' => ['2 tháng'],
-        'Kích thước' => ['Nhỏ'],
-        'Màu lông' => ['Màu mơ và nâu vàng'],
-        'Tiêm phòng' => ['Đã tiêm'],
-        'Tẩy giun' => ['Đã tẩy giun'],
-        'Giấy chứng nhận' => ['Có (MKA)'],
-        'Microchip' => ['Có'],
-        'Địa điểm' => ['Việt Nam'],
-        'Ngày đăng' => ['12/10/2022'],
-        'Thông tin thêm' => [
-            'Shih Tzu thuần chủng.',
-            'Thể trạng tốt.',
-            'Có giấy chứng nhận MKA và microchip.',
-            'Bố thuộc dòng chó từng đạt giải.',
-        ],
-    ],
+$unknown = 'Đang cập nhật';
+$attributes = [
+    'Mã' => $detail['code'],
+    'Giới tính' => PET_GENDERS[$detail['gender']],
+    'Tuổi' => $detail['age'],
+    'Danh mục' => $detail['category_name'] ?? $unknown,
+    'Kích thước' => PET_SIZES[$detail['size']] ?? $unknown,
+    'Màu lông' => PET_COLORS[$detail['color']]['label'] ?? $unknown,
+    'Tiêm phòng' => $detail['is_vaccinated'] ? 'Đã tiêm' : $unknown,
+    'Tẩy giun' => $detail['is_dewormed'] ? 'Đã tẩy giun' : $unknown,
+    'Giấy chứng nhận' => $detail['is_certified'] ? 'Có' : $unknown,
+    'Microchip' => $detail['has_microchip'] ? 'Có' : $unknown,
+    'Địa điểm' => $detail['location'] ?? $unknown,
+    'Ngày đăng' => format_date($detail['created_at']),
+    'Thông tin thêm' => $detail['description'] ?? $unknown,
 ];
 
-$gallery_count = 6;
+$gallery = [
+    ['image' => $detail['image'], 'image_alt' => $detail['image_alt'] ?? 'Ảnh của ' . $detail['name'] . ' đang được cập nhật'],
+    ...get_pet_images($id),
+];
 $customer_count = 5;
 
 require __DIR__ . '/../includes/partials/header.php';
 ?>
 <main class="page product-page" id="noi-dung">
     <article class="container product-detail">
-        <div class="product-gallery" data-gallery>
+        <div class="product-gallery"<?= count($gallery) > 1 ? ' data-gallery' : '' ?>>
             <div class="product-gallery__main">
-                <img src="assets/images/placeholder.svg" width="560" height="476" alt="Ảnh 1 của <?= e($detail['name']) ?> đang được cập nhật" data-gallery-main>
-                <button class="product-gallery__arrow product-gallery__arrow--previous" type="button" aria-label="Ảnh trước" data-gallery-previous>
-                    <img src="assets/images/icons/chevron-right.svg" width="28" height="28" alt="">
-                </button>
-                <button class="product-gallery__arrow product-gallery__arrow--next" type="button" aria-label="Ảnh sau" data-gallery-next>
-                    <img src="assets/images/icons/chevron-right.svg" width="28" height="28" alt="">
-                </button>
-            </div>
-            <div class="product-gallery__thumbnails">
-                <?php for ($i = 1; $i <= $gallery_count; $i++): ?>
-                    <button type="button" aria-pressed="<?= $i === 1 ? 'true' : 'false' ?>" data-gallery-thumbnail>
-                        <img src="assets/images/placeholder.svg" width="94" height="94" alt="Ảnh <?= e($i) ?> của <?= e($detail['name']) ?> đang được cập nhật">
+                <img src="<?= e(image_url('pets', $gallery[0]['image'])) ?>" width="560" height="476" alt="<?= e($gallery[0]['image_alt']) ?>" data-gallery-main>
+                <?php if (count($gallery) > 1): ?>
+                    <button class="product-gallery__arrow product-gallery__arrow--previous" type="button" aria-label="Ảnh trước" data-gallery-previous>
+                        <img src="assets/images/icons/chevron-right.svg" width="28" height="28" alt="">
                     </button>
-                <?php endfor; ?>
+                    <button class="product-gallery__arrow product-gallery__arrow--next" type="button" aria-label="Ảnh sau" data-gallery-next>
+                        <img src="assets/images/icons/chevron-right.svg" width="28" height="28" alt="">
+                    </button>
+                <?php endif; ?>
             </div>
+            <?php if (count($gallery) > 1): ?>
+                <div class="product-gallery__thumbnails">
+                    <?php foreach ($gallery as $index => $image): ?>
+                        <button type="button" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" data-gallery-thumbnail>
+                            <img src="<?= e(image_url('pets', $image['image'])) ?>" width="94" height="94" alt="<?= e($image['image_alt']) ?>">
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
 
         <div class="product-summary">
             <?php require __DIR__ . '/../includes/partials/breadcrumb.php'; ?>
-            <p class="product-summary__sku">Mã <?= e($detail['sku']) ?></p>
+            <p class="product-summary__sku">Mã <?= e($detail['code']) ?></p>
             <h1 class="product-summary__name"><?= e($detail['name']) ?></h1>
             <p class="product-summary__price"><?= e(format_price($detail['price'])) ?></p>
             <div class="product-summary__actions">
@@ -79,12 +80,12 @@ require __DIR__ . '/../includes/partials/header.php';
 
             <h2 class="product-summary__heading">Thông tin</h2>
             <dl class="product-attributes">
-                <?php foreach ($detail['attributes'] as $label => $values): ?>
+                <?php foreach ($attributes as $label => $value): ?>
                     <div>
                         <dt><?= e($label) ?></dt>
                         <dd>
-                            <?php foreach ($values as $value): ?>
-                                <span><?= e($value) ?></span>
+                            <?php foreach (explode("\n", $value) as $line): ?>
+                                <span><?= e($line) ?></span>
                             <?php endforeach; ?>
                         </dd>
                     </div>
@@ -115,7 +116,7 @@ require __DIR__ . '/../includes/partials/header.php';
             </div>
         </div>
         <div class="card-grid">
-            <?php foreach (array_slice($pets, 0, 4) as $pet): ?>
+            <?php foreach (get_related_pets($id) as $pet): ?>
                 <?php require __DIR__ . '/../includes/partials/pet-card.php'; ?>
             <?php endforeach; ?>
         </div>

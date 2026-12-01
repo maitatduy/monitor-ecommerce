@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
 
 $page_title = 'Giỏ hàng - Monito';
 $page_description = 'Xem giỏ hàng của bạn tại Monito.';

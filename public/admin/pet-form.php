@@ -3,26 +3,33 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/admin/data.php';
+require_once __DIR__ . '/../../includes/queries.php';
 
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+require_local_access();
 
-if ($id === false) {
+$is_edit = filter_has_var(INPUT_GET, 'id');
+$id = get_number('id');
+
+if ($is_edit && $id === null) {
     http_response_code(400);
     exit('Mã thú cưng không hợp lệ.');
 }
 
-if ($id !== null && !array_key_exists($id, $pets)) {
+$pet = $is_edit ? get_pet($id) : [
+    'code' => '', 'name' => '', 'category_id' => null, 'gender' => '', 'age' => '', 'price' => '', 'size' => null,
+    'color' => null, 'location' => '', 'description' => '', 'image' => null, 'is_vaccinated' => 0, 'is_dewormed' => 0,
+    'is_certified' => 0, 'has_microchip' => 0,
+];
+
+if ($pet === null) {
     http_response_code(404);
     exit('Không tìm thấy thú cưng.');
 }
 
-$is_edit = $id !== null;
-$pet = $is_edit ? $pets[$id] : ['code' => '', 'name' => '', 'gender' => '', 'age' => '', 'price' => '', 'image' => null];
 $page_title = $is_edit ? 'Sửa thú cưng' : 'Thêm thú cưng';
 $admin_page = 'pets';
-$image_url = $pet['image'] !== null ? '../assets/images/pets/' . $pet['image'] : '../assets/images/placeholder.svg';
-$pet_categories = array_filter($categories, fn (array $category): bool => $category['type'] === 'pet');
+$image_url = '../' . image_url('pets', $pet['image']);
+$pet_categories = get_categories('pet');
 
 require __DIR__ . '/../../includes/admin/header.php';
 ?>
@@ -43,10 +50,10 @@ require __DIR__ . '/../../includes/admin/header.php';
         </div>
         <div class="field">
             <label for="pet-category">Danh mục</label>
-            <select class="input" id="pet-category" name="category" required>
-                <option value="">Chọn danh mục</option>
+            <select class="input" id="pet-category" name="category_id">
+                <option value="">Không chọn</option>
                 <?php foreach ($pet_categories as $category): ?>
-                    <option><?= e($category['name']) ?></option>
+                    <option value="<?= e($category['id']) ?>"<?= $category['id'] === $pet['category_id'] ? ' selected' : '' ?>><?= e($category['name']) ?></option>
                 <?php endforeach; ?>
             </select>
         </div>
@@ -54,8 +61,9 @@ require __DIR__ . '/../../includes/admin/header.php';
             <label for="pet-gender">Giới tính</label>
             <select class="input" id="pet-gender" name="gender" required>
                 <option value="">Chọn giới tính</option>
-                <option<?= $pet['gender'] === 'Đực' ? ' selected' : '' ?>>Đực</option>
-                <option<?= $pet['gender'] === 'Cái' ? ' selected' : '' ?>>Cái</option>
+                <?php foreach (PET_GENDERS as $value => $label): ?>
+                    <option value="<?= e($value) ?>"<?= $value === $pet['gender'] ? ' selected' : '' ?>><?= e($label) ?></option>
+                <?php endforeach; ?>
             </select>
         </div>
         <div class="field">
@@ -70,31 +78,36 @@ require __DIR__ . '/../../includes/admin/header.php';
             <label for="pet-size">Kích thước</label>
             <select class="input" id="pet-size" name="size">
                 <option value="">Chọn kích thước</option>
-                <option>Nhỏ</option>
-                <option>Vừa</option>
-                <option>Lớn</option>
+                <?php foreach (PET_SIZES as $value => $label): ?>
+                    <option value="<?= e($value) ?>"<?= $value === $pet['size'] ? ' selected' : '' ?>><?= e($label) ?></option>
+                <?php endforeach; ?>
             </select>
         </div>
         <div class="field">
             <label for="pet-color">Màu lông</label>
-            <input class="input" id="pet-color" name="color">
+            <select class="input" id="pet-color" name="color">
+                <option value="">Chọn màu lông</option>
+                <?php foreach (PET_COLORS as $value => $color): ?>
+                    <option value="<?= e($value) ?>"<?= $value === $pet['color'] ? ' selected' : '' ?>><?= e($color['label']) ?></option>
+                <?php endforeach; ?>
+            </select>
         </div>
         <div class="field admin-form__full">
             <label for="pet-location">Địa điểm</label>
-            <input class="input" id="pet-location" name="location">
+            <input class="input" id="pet-location" name="location" value="<?= e($pet['location']) ?>">
         </div>
         <fieldset class="admin-form__full">
             <legend>Sức khỏe và giấy tờ</legend>
             <div class="admin-checks">
-                <label><input type="checkbox" name="vaccinated" value="1"> Đã tiêm phòng</label>
-                <label><input type="checkbox" name="dewormed" value="1"> Đã tẩy giun</label>
-                <label><input type="checkbox" name="certified" value="1"> Có giấy chứng nhận</label>
-                <label><input type="checkbox" name="microchip" value="1"> Có microchip</label>
+                <label><input type="checkbox" name="is_vaccinated" value="1"<?= $pet['is_vaccinated'] ? ' checked' : '' ?>> Đã tiêm phòng</label>
+                <label><input type="checkbox" name="is_dewormed" value="1"<?= $pet['is_dewormed'] ? ' checked' : '' ?>> Đã tẩy giun</label>
+                <label><input type="checkbox" name="is_certified" value="1"<?= $pet['is_certified'] ? ' checked' : '' ?>> Có giấy chứng nhận</label>
+                <label><input type="checkbox" name="has_microchip" value="1"<?= $pet['has_microchip'] ? ' checked' : '' ?>> Có microchip</label>
             </div>
         </fieldset>
         <div class="field admin-form__full">
             <label for="pet-description">Thông tin thêm</label>
-            <textarea class="input" id="pet-description" name="description"></textarea>
+            <textarea class="input" id="pet-description" name="description"><?= e($pet['description']) ?></textarea>
         </div>
         <div class="field admin-form__full">
             <label for="pet-image">Ảnh</label>

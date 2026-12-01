@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
 
 $page_title = 'Thanh toán - Monito';
 $page_description = 'Nhập thông tin nhận hàng và chọn cách thanh toán.';
@@ -53,7 +53,7 @@ require __DIR__ . '/../includes/partials/header.php';
 
                 <fieldset class="shop-panel payment-options">
                     <legend>Cách thanh toán</legend>
-                    <?php foreach ($payment_methods as $value => $label): ?>
+                    <?php foreach (PAYMENT_METHODS as $value => $label): ?>
                         <label>
                             <input type="radio" name="payment" value="<?= e($value) ?>"<?= $value === 'cod' ? ' checked' : '' ?> required>
                             <?= e($label) ?>

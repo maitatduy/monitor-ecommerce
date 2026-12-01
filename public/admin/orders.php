@@ -3,17 +3,20 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/admin/data.php';
+require_once __DIR__ . '/../../includes/queries.php';
+
+require_local_access();
 
 $page_title = 'Đơn hàng';
 $admin_page = 'orders';
+$orders = get_orders();
 
 require __DIR__ . '/../../includes/admin/header.php';
 ?>
 <div class="admin-heading">
     <div>
         <h1>Đơn hàng</h1>
-        <p><?= e(count($orders)) ?> đơn hàng mẫu</p>
+        <p><?= e(count($orders)) ?> đơn hàng</p>
     </div>
 </div>
 
@@ -31,14 +34,14 @@ require __DIR__ . '/../../includes/admin/header.php';
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($orders as $id => $order): ?>
+            <?php foreach ($orders as $order): ?>
                 <tr>
                     <td data-label="Mã đơn"><strong><?= e($order['code']) ?></strong></td>
-                    <td data-label="Khách hàng"><?= e($order['customer']) ?></td>
-                    <td data-label="Ngày đặt"><?= e($order['date']) ?></td>
-                    <td data-label="Trạng thái"><span class="order-status order-status--<?= e($order['status']) ?>"><?= e($order_statuses[$order['status']]) ?></span></td>
-                    <td class="admin-table__number" data-label="Tạm tính"><?= e(format_price(order_total($order))) ?></td>
-                    <td data-label="Thao tác"><a class="admin-link" href="order-detail.php?id=<?= e($id) ?>" aria-label="Xem đơn <?= e($order['code']) ?>">Xem</a></td>
+                    <td data-label="Khách hàng"><?= e($order['customer_name']) ?></td>
+                    <td data-label="Ngày đặt"><?= e(format_date($order['created_at'])) ?></td>
+                    <td data-label="Trạng thái"><span class="order-status order-status--<?= e($order['status']) ?>"><?= e(ORDER_STATUSES[$order['status']]) ?></span></td>
+                    <td class="admin-table__number" data-label="Tạm tính"><?= e(format_price($order['total'])) ?></td>
+                    <td data-label="Thao tác"><a class="admin-link" href="order-detail.php?id=<?= e($order['id']) ?>" aria-label="Xem đơn <?= e($order['code']) ?>">Xem</a></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

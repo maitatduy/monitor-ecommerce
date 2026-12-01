@@ -3,10 +3,13 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/admin/data.php';
+require_once __DIR__ . '/../../includes/queries.php';
+
+require_local_access();
 
 $page_title = 'Sản phẩm';
 $admin_page = 'products';
+$products = get_products();
 
 require __DIR__ . '/../../includes/admin/header.php';
 ?>
@@ -31,11 +34,11 @@ require __DIR__ . '/../../includes/admin/header.php';
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($products as $id => $product): ?>
+            <?php foreach ($products as $product): ?>
                 <tr>
                     <td data-label="Sản phẩm">
                         <div class="admin-item">
-                            <img class="admin-thumb" src="../assets/images/products/<?= e($product['image']) ?>" width="48" height="48" alt="" loading="lazy">
+                            <img class="admin-thumb" src="../<?= e(image_url('products', $product['image'])) ?>" width="48" height="48" alt="" loading="lazy">
                             <strong><?= e($product['name']) ?></strong>
                         </div>
                     </td>
@@ -44,7 +47,7 @@ require __DIR__ . '/../../includes/admin/header.php';
                     <td class="admin-table__number" data-label="Giá"><?= e(format_price($product['price'])) ?></td>
                     <td data-label="Thao tác">
                         <div class="admin-actions">
-                            <a class="admin-link" href="product-form.php?id=<?= e($id) ?>" aria-label="Sửa <?= e($product['name']) ?>">Sửa</a>
+                            <a class="admin-link" href="product-form.php?id=<?= e($product['id']) ?>" aria-label="Sửa <?= e($product['name']) ?>">Sửa</a>
                             <button class="admin-link admin-link--danger" type="button" data-delete="<?= e($product['name']) ?>" aria-label="Xóa <?= e($product['name']) ?>">Xóa</button>
                         </div>
                     </td>

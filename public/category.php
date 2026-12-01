@@ -3,31 +3,32 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
 
-$page_title = 'Chó nhỏ - Monito';
-$page_description = 'Xem các bé cún tại Monito.';
-$page_styles = ['category.css'];
+$page_title = 'Thú cưng - Monito';
+$page_description = 'Xem các bé thú cưng tại Monito.';
+$page_styles = ['category.css', 'shop.css'];
 
 $breadcrumbs = [
     ['label' => 'Trang chủ', 'url' => 'index.php'],
-    ['label' => 'Chó', 'url' => null],
-    ['label' => 'Chó nhỏ', 'url' => null],
+    ['label' => 'Thú cưng', 'url' => null],
 ];
 
-$category_pets = array_map(
-    fn (int $index): array => $pets[$index],
-    [1, 2, 3, 5, 4, 6, 7, 3, 0, 1, 2, 3, 5, 4, 6]
-);
-
-$filter_colors = [
-    ['value' => 'red', 'label' => 'Đỏ', 'swatch' => '#ff564f'],
-    ['value' => 'apricot', 'label' => 'Màu mơ', 'swatch' => '#ffb672'],
-    ['value' => 'black', 'label' => 'Đen', 'swatch' => '#242b33'],
-    ['value' => 'black-white', 'label' => 'Đen trắng', 'swatch' => 'linear-gradient(90deg, #242b33 50%, #ccd1d2 50%)'],
-    ['value' => 'silver', 'label' => 'Bạc', 'swatch' => '#ccd1d2'],
-    ['value' => 'tan', 'label' => 'Nâu vàng', 'swatch' => '#fff7ce'],
+$filters = [
+    'gender' => get_choices('gender', array_keys(PET_GENDERS)),
+    'color' => get_choices('color', array_keys(PET_COLORS)),
+    'size' => get_choices('size', array_keys(PET_SIZES)),
+    'min_price' => get_number('min_price', 0),
+    'max_price' => get_number('max_price', 0),
 ];
+$sort = get_text('sort');
+$sort = array_key_exists($sort, PRICE_SORTS) ? $sort : '';
+$page_size = 6;
+$total_pets = count_pets($filters);
+$total_pages = max(1, (int) ceil($total_pets / $page_size));
+$current_page = min(get_number('page') ?? 1, $total_pages);
+$pets = get_pets($filters, $sort, $page_size, ($current_page - 1) * $page_size);
+$query = array_filter([...$filters, 'sort' => $sort], fn (mixed $value): bool => $value !== null && $value !== '' && $value !== []);
 
 require __DIR__ . '/../includes/partials/header.php';
 ?>
@@ -53,14 +54,16 @@ require __DIR__ . '/../includes/partials/header.php';
 
         <div class="category-layout" id="danh-sach">
             <div class="category-heading">
-                <h1>Chó nhỏ</h1>
-                <p>52 bé cún</p>
+                <h1>Thú cưng</h1>
+                <p><?= e($total_pets) ?> bé</p>
             </div>
 
             <label class="category-sort">
                 <span class="visually-hidden">Sắp xếp</span>
-                <select disabled>
-                    <option>Sắp xếp: Phổ biến</option>
+                <select name="sort" form="pet-filter" data-auto-submit>
+                    <option value="">Mới nhất</option>
+                    <option value="price_asc"<?= $sort === 'price_asc' ? ' selected' : '' ?>>Giá thấp đến cao</option>
+                    <option value="price_desc"<?= $sort === 'price_desc' ? ' selected' : '' ?>>Giá cao đến thấp</option>
                 </select>
             </label>
 
@@ -73,18 +76,22 @@ require __DIR__ . '/../includes/partials/header.php';
 
             <aside class="category-filter" id="bo-loc" aria-labelledby="tieu-de-bo-loc">
                 <h2 id="tieu-de-bo-loc">Bộ lọc</h2>
-                <form data-demo-form>
+                <form id="pet-filter" method="get" action="category.php#danh-sach">
                     <fieldset>
                         <legend>Giới tính</legend>
-                        <label class="check"><input type="checkbox" name="gender[]" value="male"> Đực</label>
-                        <label class="check"><input type="checkbox" name="gender[]" value="female"> Cái</label>
+                        <?php foreach (PET_GENDERS as $value => $label): ?>
+                            <label class="check">
+                                <input type="checkbox" name="gender[]" value="<?= e($value) ?>"<?= in_array($value, $filters['gender'], true) ? ' checked' : '' ?>>
+                                <?= e($label) ?>
+                            </label>
+                        <?php endforeach; ?>
                     </fieldset>
 
                     <fieldset>
                         <legend>Màu lông</legend>
-                        <?php foreach ($filter_colors as $color): ?>
+                        <?php foreach (PET_COLORS as $value => $color): ?>
                             <label class="check">
-                                <input type="checkbox" name="color[]" value="<?= e($color['value']) ?>">
+                                <input type="checkbox" name="color[]" value="<?= e($value) ?>"<?= in_array($value, $filters['color'], true) ? ' checked' : '' ?>>
                                 <span class="check__color" style="background: <?= e($color['swatch']) ?>"></span>
                                 <?= e($color['label']) ?>
                             </label>
@@ -94,41 +101,44 @@ require __DIR__ . '/../includes/partials/header.php';
                     <fieldset>
                         <legend>Giá (VND)</legend>
                         <div class="price-range">
-                            <input type="number" name="min_price" min="0" step="100000" placeholder="Từ" aria-label="Giá thấp nhất">
-                            <input type="number" name="max_price" min="0" step="100000" placeholder="Đến" aria-label="Giá cao nhất">
+                            <input type="number" name="min_price" min="0" step="1" value="<?= e($filters['min_price']) ?>" placeholder="Từ" aria-label="Giá thấp nhất">
+                            <input type="number" name="max_price" min="0" step="1" value="<?= e($filters['max_price']) ?>" placeholder="Đến" aria-label="Giá cao nhất">
                         </div>
                     </fieldset>
 
                     <fieldset>
                         <legend>Kích thước</legend>
-                        <label class="check"><input type="checkbox" name="size[]" value="small"> Nhỏ</label>
-                        <label class="check"><input type="checkbox" name="size[]" value="medium"> Vừa</label>
-                        <label class="check"><input type="checkbox" name="size[]" value="large"> Lớn</label>
+                        <?php foreach (PET_SIZES as $value => $label): ?>
+                            <label class="check">
+                                <input type="checkbox" name="size[]" value="<?= e($value) ?>"<?= in_array($value, $filters['size'], true) ? ' checked' : '' ?>>
+                                <?= e($label) ?>
+                            </label>
+                        <?php endforeach; ?>
                     </fieldset>
-                    <p class="form-message" role="status" hidden>Chức năng lọc đang được phát triển.</p>
+                    <div class="category-filter__actions">
+                        <button class="button button--primary button--medium" type="submit">Áp dụng</button>
+                        <a class="text-link" href="category.php#danh-sach">Xóa bộ lọc</a>
+                    </div>
                 </form>
             </aside>
 
             <div class="category-results">
                 <h2 class="visually-hidden">Danh sách thú cưng</h2>
-                <div class="card-grid category-grid">
-                    <?php foreach ($category_pets as $pet): ?>
-                        <?php require __DIR__ . '/../includes/partials/pet-card.php'; ?>
-                    <?php endforeach; ?>
-                </div>
-
-                <nav class="pagination" aria-label="Phân trang">
-                    <ol>
-                        <li><a role="link" aria-disabled="true" aria-label="Trang trước">←</a></li>
-                        <li><a role="link" aria-disabled="true" aria-current="page">1</a></li>
-                        <li><a role="link" aria-disabled="true">2</a></li>
-                        <li><a role="link" aria-disabled="true">3</a></li>
-                        <li class="pagination__wide"><a role="link" aria-disabled="true">4</a></li>
-                        <li><span>...</span></li>
-                        <li><a role="link" aria-disabled="true">28</a></li>
-                        <li><a role="link" aria-disabled="true" aria-label="Trang sau">→</a></li>
-                    </ol>
-                </nav>
+                <?php if ($pets !== []): ?>
+                    <div class="card-grid category-grid">
+                        <?php foreach ($pets as $pet): ?>
+                            <?php require __DIR__ . '/../includes/partials/pet-card.php'; ?>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php if ($total_pages > 1): ?>
+                        <?php require __DIR__ . '/../includes/partials/pagination.php'; ?>
+                    <?php endif; ?>
+                <?php else: ?>
+                    <div class="empty-state">
+                        <h3>Không có thú cưng phù hợp</h3>
+                        <p>Bạn thử thay đổi bộ lọc nhé.</p>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
     </div>

@@ -3,10 +3,13 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/admin/data.php';
+require_once __DIR__ . '/../../includes/queries.php';
+
+require_local_access();
 
 $page_title = 'Bài viết';
 $admin_page = 'posts';
+$posts = fetch_all('SELECT * FROM posts ORDER BY created_at DESC, id DESC');
 
 require __DIR__ . '/../../includes/admin/header.php';
 ?>
@@ -30,7 +33,7 @@ require __DIR__ . '/../../includes/admin/header.php';
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($posts as $id => $post): ?>
+            <?php foreach ($posts as $post): ?>
                 <tr>
                     <td data-label="Tiêu đề"><strong><?= e($post['title']) ?></strong></td>
                     <td data-label="Trạng thái">
@@ -40,10 +43,10 @@ require __DIR__ . '/../../includes/admin/header.php';
                             <span class="admin-status">Bản nháp</span>
                         <?php endif; ?>
                     </td>
-                    <td data-label="Ngày tạo"><?= e($post['date']) ?></td>
+                    <td data-label="Ngày tạo"><?= e(format_date($post['created_at'])) ?></td>
                     <td data-label="Thao tác">
                         <div class="admin-actions">
-                            <a class="admin-link" href="post-form.php?id=<?= e($id) ?>" aria-label="Sửa <?= e($post['title']) ?>">Sửa</a>
+                            <a class="admin-link" href="post-form.php?id=<?= e($post['id']) ?>" aria-label="Sửa <?= e($post['title']) ?>">Sửa</a>
                             <button class="admin-link admin-link--danger" type="button" data-delete="<?= e($post['title']) ?>" aria-label="Xóa <?= e($post['title']) ?>">Xóa</button>
                         </div>
                     </td>

@@ -3,12 +3,15 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/sample-data.php';
+require_once __DIR__ . '/../includes/queries.php';
+
+require_local_access();
 
 $page_title = 'Đơn hàng của tôi - Monito';
 $page_description = 'Danh sách đơn hàng tại Monito.';
 $page_styles = ['shop.css'];
 $account_page = 'orders';
+$orders = get_orders(DEMO_USER_ID);
 
 require __DIR__ . '/../includes/partials/header.php';
 ?>
@@ -19,16 +22,16 @@ require __DIR__ . '/../includes/partials/header.php';
         <div class="account-layout">
             <?php require __DIR__ . '/../includes/partials/account-nav.php'; ?>
             <ul class="order-list">
-                <?php foreach ($orders as $order_id => $order): ?>
+                <?php foreach ($orders as $order): ?>
                     <li class="shop-panel">
                         <div class="order-list__header">
                             <h2>Đơn <?= e($order['code']) ?></h2>
-                            <span class="order-status order-status--<?= e($order['status']) ?>"><?= e($order_statuses[$order['status']]) ?></span>
+                            <span class="order-status order-status--<?= e($order['status']) ?>"><?= e(ORDER_STATUSES[$order['status']]) ?></span>
                         </div>
-                        <p class="text-muted">Ngày đặt: <?= e($order['date']) ?> • <?= e(count($order['items'])) ?> loại sản phẩm</p>
+                        <p class="text-muted">Ngày đặt: <?= e(format_date($order['created_at'])) ?> • <?= e($order['item_count']) ?> loại sản phẩm</p>
                         <div class="order-list__header">
-                            <strong><?= e(format_price(order_total($order))) ?></strong>
-                            <a class="text-link" href="order-detail.php?id=<?= e($order_id) ?>" aria-label="Xem chi tiết đơn <?= e($order['code']) ?>">Xem chi tiết</a>
+                            <strong><?= e(format_price($order['total'])) ?></strong>
+                            <a class="text-link" href="order-detail.php?id=<?= e($order['id']) ?>" aria-label="Xem chi tiết đơn <?= e($order['code']) ?>">Xem chi tiết</a>
                         </div>
                     </li>
                 <?php endforeach; ?>

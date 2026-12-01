@@ -22,7 +22,7 @@ Chỉ tạo thư mục hoặc file khi cần dùng đến.
 public/            Web root, mỗi trang là một file PHP
   index.php        Trang chủ
   category.php     Danh sách thú cưng
-  product.php      Chi tiết thú cưng, hiện dùng một trang mẫu
+  product.php      Chi tiết thú cưng, nhận ?id=
   products.php     Danh sách sản phẩm, có tìm kiếm, lọc và sắp xếp
   accessory.php    Chi tiết sản phẩm, nhận ?id=
   cart.php         Giỏ hàng, sau đó đến checkout.php và order-success.php
@@ -31,9 +31,10 @@ public/            Web root, mỗi trang là một file PHP
 includes/          Nằm ngoài web root
   config.php       Đọc cấu hình từ biến môi trường
   db.php           Tạo kết nối PDO
-  functions.php    Hàm dùng chung, gồm e() và format_price()
-  sample-data.php  Dữ liệu mẫu dùng chung khi chưa có database
-  admin/           Layout và dữ liệu mẫu của trang quản trị
+  functions.php    Hàm dùng chung và xử lý lỗi hệ thống
+  options.php      Giới tính, màu, kích thước, thanh toán, trạng thái đơn
+  queries.php      Các truy vấn dùng chung
+  admin/           Layout của trang quản trị
   partials/        header, footer, product-card...
 database/          schema.sql và seed.sql
 docs/DESIGN.md     Design token và node ID Figma
@@ -70,7 +71,21 @@ C:\xampp\php\php.exe -S localhost:8000 -t public
 C:\xampp\php\php.exe -l public/index.php
 ```
 
-Khi cần database, bật MySQL (MariaDB) trong XAMPP Control Panel. Không cần bật Apache khi dùng lệnh trên.
+Cần bật MySQL (MariaDB) trong XAMPP Control Panel. Không cần bật Apache khi dùng lệnh trên.
+
+### Cài database lần đầu
+
+Chỉ chạy khi chưa có database `monito`, không chạy để cập nhật database đang có dữ liệu. Chạy từng lệnh trong Command Prompt (cmd) tại thư mục gốc của dự án, không dùng PowerShell. Nếu một lệnh báo lỗi thì dừng lại:
+
+```
+C:\xampp\mysql\bin\mysql.exe -h 127.0.0.1 -u root -e "CREATE DATABASE monito CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+C:\xampp\mysql\bin\mysql.exe -h 127.0.0.1 -u root --default-character-set=utf8mb4 monito < database\schema.sql
+C:\xampp\mysql\bin\mysql.exe -h 127.0.0.1 -u root --default-character-set=utf8mb4 monito < database\seed.sql
+```
+
+Dùng `<` để quá trình nhập dừng ở lỗi đầu tiên. Không dùng `source` vì lệnh này có thể chạy tiếp sau khi gặp lỗi. Mọi dòng trong `seed.sql` phải có `id` cố định.
+
+Kết nối mặc định là `root` không mật khẩu của XAMPP, chỉ dùng trên máy phát triển. Khi đưa lên server, tạo tài khoản database riêng và đặt các biến môi trường `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
 
 Trước khi báo xong: chạy `php -l` cho các file PHP đã sửa và mở thử trang liên quan. Nếu không chạy được, nói rõ phần nào chưa kiểm tra.
 
