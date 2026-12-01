@@ -1,6 +1,6 @@
 ---
 description: Kiểm tra, commit và push phần việc vừa hoàn thành
-argument-hint: [mô tả ngắn]
+argument-hint: "[mô tả ngắn]"
 disable-model-invocation: true
 ---
 

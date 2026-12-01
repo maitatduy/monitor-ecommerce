@@ -1,6 +1,6 @@
 ---
 description: Mở hoặc cập nhật PR từ nhánh hiện tại vào main, không merge
-argument-hint: [ghi chú cho PR]
+argument-hint: "[ghi chú cho PR]"
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 description: Làm một trang hoặc section mới từ thiết kế Figma
-argument-hint: <tên trang hoặc section> [link Figma]
+argument-hint: "<tên trang hoặc section> [link Figma]"
 disable-model-invocation: true
 ---
 
