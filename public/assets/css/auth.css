@@ -32,55 +32,6 @@
     margin-top: 32px;
 }
 
-.field {
-    display: grid;
-    gap: 6px;
-}
-
-.field label {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 20px;
-}
-
-.field__hint {
-    color: var(--color-neutral-60);
-    font-size: 12px;
-    line-height: 18px;
-}
-
-.password-field {
-    position: relative;
-}
-
-.password-field .input {
-    padding-right: 72px;
-}
-
-.password-field__toggle {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    min-width: 60px;
-    height: 44px;
-    padding: 0 12px;
-    border: 0;
-    border-radius: 6px;
-    background: none;
-    color: var(--color-primary);
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.password-field__toggle:hover {
-    color: var(--color-primary-40);
-}
-
-.password-field__toggle:focus-visible {
-    outline-offset: -3px;
-}
-
 .auth__switch {
     margin-top: 24px;
     color: var(--color-neutral-60);
