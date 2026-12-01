@@ -9,11 +9,11 @@ Nguồn: [Monito trên Figma](https://www.figma.com/design/CBgV4qkAQWSS3Kr5APIvI
 
 | Trang | Desktop (1440px) | Mobile (414px) |
 |---|---|---|
-| Homepage | `8:32` | `42:235` và `129:1582` |
+| Homepage | `8:32` | `129:1582` |
 | Category | `54:2541` | `108:7310` |
 | Product detail | `104:2462` | `108:8882` |
 
-Homepage có hai bản mobile. **Cần hỏi người dùng chọn bản nào trước khi làm Homepage mobile.** Phần StatusBar trong các frame mobile là giao diện điện thoại, không đưa vào website.
+Homepage mobile dùng bản `129:1582` (hero cao 623px), không dùng bản `42:235`. Phần StatusBar trong các frame mobile là giao diện điện thoại, không đưa vào website.
 
 Các phần của Homepage desktop:
 
@@ -79,7 +79,9 @@ Tên `danger`, `success`, `warning` và `info` được đặt cho dễ dùng. T
 
 ## Chữ
 
-Figma dùng font **SVN-Gilroy**. Không tự tải hoặc commit file font khi chưa xác nhận giấy phép. Trước khi làm giao diện, hỏi người dùng có file font được phép dùng hay muốn chọn font thay thế hỗ trợ tiếng Việt.
+Figma dùng SVN-Gilroy, nhưng website dùng **Be Vietnam Pro** với các weight 400, 500, 600 và 700. Giữ cỡ chữ và line-height theo Figma. Vì hai font có độ rộng khác nhau, vị trí xuống dòng có thể khác thiết kế.
+
+Toàn bộ chữ hiển thị trên website dùng **tiếng Việt có dấu**, gồm cả `alt`, `aria-label`, placeholder và thông báo. Dịch tự nhiên từ nội dung Figma, giữ nguyên tên thương hiệu và tên giống thú cưng thông dụng.
 
 | Style | Cỡ / line-height | Weight |
 |---|---|---|

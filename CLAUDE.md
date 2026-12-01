@@ -11,7 +11,7 @@ Website bán thú cưng và phụ kiện. Trả lời người dùng bằng ti�
 ## Công nghệ
 
 - PHP 8.2 trở lên, PHP thuần, không framework.
-- MySQL 8, truy cập qua PDO.
+- MariaDB 10.4 trong XAMPP 8.2, truy cập qua PDO (`pdo_mysql`). Không dùng cú pháp chỉ có ở MySQL 8.
 - HTML, CSS thuần và JavaScript thuần, không cần bước build.
 
 ## Cấu trúc dự kiến
@@ -51,26 +51,20 @@ docs/DESIGN.md     Design token và node ID Figma
 ## Giao diện
 
 - Đọc `docs/DESIGN.md` trước khi làm giao diện. Dùng CSS variables, không viết lại mã màu ở từng nơi.
+- Dùng font Be Vietnam Pro. Mọi chữ hiển thị cho người dùng phải là tiếng Việt có dấu. Trang dùng `lang="vi"`.
 - Làm mobile-first, dùng HTML ngữ nghĩa, có `alt`, label và trạng thái focus.
 - Tải asset về `public/assets/`, không để URL tạm của Figma trong code.
 
 ## Chạy và kiểm tra
 
-Dùng PHP cài trên máy (cần bật `pdo_mysql` khi làm database):
+Dùng PHP của XAMPP. Đường dẫn mặc định là `C:\xampp`; nếu cài ở nơi khác thì thay đường dẫn tương ứng. Chạy từ thư mục gốc của dự án:
 
 ```
-php -S localhost:8000 -t public
-php -l public/index.php
+C:\xampp\php\php.exe -S localhost:8000 -t public
+C:\xampp\php\php.exe -l public/index.php
 ```
 
-Nếu `php` không có trên PATH, có thể dùng Docker từ PowerShell:
-
-```
-docker run --rm -p 8000:8000 -v "${PWD}:/app" -w /app php:8.3-cli php -S 0.0.0.0:8000 -t public
-docker run --rm -v "${PWD}:/app" -w /app php:8.3-cli php -l public/index.php
-```
-
-Image `php:8.3-cli` chưa có `pdo_mysql`, nên chỉ dùng trực tiếp cho kiểm tra cú pháp và trang chưa cần database.
+Khi cần database, bật MySQL (MariaDB) trong XAMPP Control Panel. Không cần bật Apache khi dùng lệnh trên.
 
 Trước khi báo xong: chạy `php -l` cho các file PHP đã sửa và mở thử trang liên quan. Nếu không chạy được, nói rõ phần nào chưa kiểm tra.
 
