@@ -29,6 +29,7 @@ require __DIR__ . '/../includes/partials/header.php';
                         <button class="password-field__toggle" type="button" aria-controls="login-password" aria-label="Hiện mật khẩu" data-password-toggle hidden>Hiện</button>
                     </div>
                 </div>
+                <a class="auth__forgot" href="forgot-password.php">Quên mật khẩu?</a>
                 <button class="button button--primary" type="submit">Đăng nhập</button>
                 <p class="form-message" role="status" hidden>Chức năng đăng nhập đang được phát triển. Thông tin của bạn chưa được gửi đi.</p>
             </form>
