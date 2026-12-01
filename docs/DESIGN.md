@@ -114,20 +114,24 @@ Letter spacing của các style trên là `0`. Chữ trong hero và banner có t
 - Hình trang trí dùng tọa độ Figma nhân với biến CSS `--u`. Hero mobile đã trừ 47px của StatusBar. Chấm trang trí được dời sang phải vì tiêu đề tiếng Việt dài hơn bản gốc.
 - `image_scale` trong dữ liệu sản phẩm là tỉ lệ ảnh so với khung ảnh của thẻ.
 - Mục menu có `url` là `null` chưa có trang đích nên đang bị vô hiệu hóa.
-- Dữ liệu hiện tại là dữ liệu mẫu. Trang Category lặp lại 8 thú cưng để đủ 15 thẻ. Trang Product detail chưa đọc `?id=`.
+- Thú cưng, sản phẩm, danh mục, thương hiệu, bài viết, đơn hàng, liên hệ, email nhận tin và người dùng được đọc từ database. Trang tài khoản vẫn dùng thông tin mẫu viết sẵn trong code.
+- Trang Category hiển thị 6 thú cưng mỗi trang, có bộ lọc, sắp xếp và phân trang. Kích thước và màu lông của 8 thú cưng đầu tiên là dữ liệu mẫu, không có trong Figma.
+- Trang Product detail đọc `?id=`. Ảnh chính nằm ở `pets.image`, ảnh thêm nằm ở bảng `pet_images`. Nút chuyển ảnh chỉ hiện khi có từ hai ảnh. Thông tin chưa có được ghi là "Đang cập nhật". Đã bỏ dòng "Shih Tzu thuần chủng" trong Figma vì không khớp với Shiba.
+- Mã thú cưng chưa bắt buộc duy nhất vì dữ liệu Figma có mã trùng, ví dụ `MO231`. Cần thống nhất quy tắc đặt mã trước khi thêm ràng buộc.
 - Các form có `data-demo-form` chỉ hiện thông báo và không gửi dữ liệu khi JavaScript hoạt động. Khi làm backend, phải bỏ thuộc tính này và kiểm tra dữ liệu ở server.
 - Đăng nhập và đăng ký không có trong Figma, được thiết kế theo phong cách Monito.
 
 - Trang admin không có trong Figma, được thiết kế theo phong cách Monito. Admin gồm tổng quan, đơn hàng, thú cưng, sản phẩm, danh mục và thương hiệu, bài viết, liên hệ và nhận tin, người dùng.
-- Admin mới có giao diện và dữ liệu mẫu. **Không đưa `public/admin/` lên server công khai trước khi có đăng nhập và phân quyền ở server.** `noindex` không phải biện pháp bảo mật.
-- `id` trên các form admin hiện là vị trí trong mảng mẫu, sẽ thay bằng ID trong database.
+- Admin đã đọc dữ liệu từ database nhưng chưa lưu thay đổi và chưa có phân quyền. **Không đưa `public/admin/` lên server công khai trước khi có đăng nhập và phân quyền ở server.** `noindex` không phải biện pháp bảo mật.
+- Khi chưa có đăng nhập, `require_local_access()` chỉ cho phép mở trang admin và đơn hàng từ `127.0.0.1` hoặc `::1`. Cách này không thay thế phân quyền và không an toàn khi web chạy sau reverse proxy. Chỉ bỏ hàm này khi đã kiểm tra quyền ở server.
+- `DEMO_USER_ID` chỉ dùng cho trang đơn hàng mẫu, phải thay bằng ID của người đang đăng nhập. Tài khoản mẫu có `password_hash` là `!` nên chưa thể đăng nhập.
 - Nút đỏ của admin dùng `#b3261e` và `#8c1d18` để chữ dễ đọc hơn màu Pink Red.
 
 - Sản phẩm, giỏ hàng, thanh toán, đơn hàng, tài khoản, giới thiệu, liên hệ, kiến thức và chính sách không có trang riêng trong Figma, được thiết kế theo phong cách Monito. Thẻ bài viết dựa trên node `129:1754`; nền nhãn dùng `#007ba8` để chữ dễ đọc hơn màu Blue Sea.
 - Thú cưng được mua qua trang Liên hệ. Chỉ sản phẩm mới được thêm vào giỏ hàng.
-- Giỏ hàng lưu ID và số lượng trong `localStorage` với khóa `monito_cart`. Thanh toán hiện chỉ để dùng thử: không gửi thông tin, không tạo đơn hàng và sẽ xóa giỏ hàng sau khi hoàn tất.
+- Giỏ hàng lưu ID và số lượng trong `localStorage` với khóa `monito_cart_v2`. Khóa cũ `monito_cart` không còn dùng vì ID sản phẩm đã thay đổi. Thanh toán hiện chỉ để dùng thử: không gửi thông tin, không tạo đơn hàng và sẽ xóa giỏ hàng sau khi hoàn tất.
 - Khi làm backend, server phải tự lấy giá từ database, kiểm tra sản phẩm, số lượng và tồn kho, rồi mới tính tổng tiền. **Không tin giá hoặc tổng tiền gửi từ trình duyệt.** Đơn hàng phải lưu lại tên và giá tại thời điểm mua.
-- Khách chỉ được xem đơn hàng của chính mình. Hiện các trang đơn hàng đều dùng dữ liệu mẫu và chưa kiểm tra quyền.
+- Khách chỉ được xem đơn hàng của chính mình. Hiện trang đơn hàng của khách chỉ hiện đơn của tài khoản mẫu và chưa kiểm tra đăng nhập.
 - Thông tin cửa hàng, phí giao hàng, tài khoản ngân hàng và nội dung chính sách chưa có. Phải bổ sung thông tin chính thức trước khi bán hàng.
 
 ### Cần đối chiếu với Figma
