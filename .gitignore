@@ -1,0 +1,20 @@
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Dependencies, logs, uploads
+/vendor/
+/node_modules/
+*.log
+/public/uploads/*
+!/public/uploads/.gitkeep
