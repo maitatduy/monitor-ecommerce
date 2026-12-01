@@ -9,11 +9,13 @@ $page_title = 'Tổng quan';
 $admin_page = 'dashboard';
 $new_contacts = array_filter($contacts, fn (array $contact): bool => $contact['status'] === 'new');
 
+$pending_orders = array_filter($orders, fn (array $order): bool => $order['status'] === 'pending');
+
 $stats = [
+    ['label' => 'Đơn chờ xác nhận', 'value' => count($pending_orders), 'url' => 'orders.php'],
     ['label' => 'Thú cưng', 'value' => count($pets), 'url' => 'pets.php'],
     ['label' => 'Sản phẩm', 'value' => count($products), 'url' => 'products.php'],
     ['label' => 'Liên hệ mới', 'value' => count($new_contacts), 'url' => 'contacts.php'],
-    ['label' => 'Email nhận tin', 'value' => count($subscribers), 'url' => 'contacts.php#nhan-tin'],
 ];
 
 require __DIR__ . '/../../includes/admin/header.php';
