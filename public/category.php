@@ -42,10 +42,10 @@ require __DIR__ . '/../includes/partials/header.php';
                 <h2 class="category-banner__title" id="tieu-de-banner">Thêm bạn mới <span>Thêm ngàn niềm vui!</span></h2>
                 <p class="category-banner__text">Thú cưng là người bạn luôn mang đến niềm vui mỗi ngày. Monito có hơn 200 thú cưng để bạn lựa chọn!</p>
                 <div class="button-group">
-                    <button class="button category-banner__outline" type="button" disabled>
+                    <a class="button category-banner__outline" href="about.php">
                         Giới thiệu
                         <img src="assets/images/icons/play-circle.svg" width="24" height="24" alt="">
-                    </button>
+                    </a>
                     <a class="button category-banner__light" href="#danh-sach">Khám phá ngay</a>
                 </div>
             </div>

@@ -7,6 +7,8 @@ require_once __DIR__ . '/../includes/sample-data.php';
 
 $page_title = 'Monito - Thú cưng và phụ kiện';
 $page_description = 'Monito có nhiều thú cưng đáng yêu cùng thức ăn, đồ chơi và phụ kiện.';
+$page_styles = ['shop.css'];
+$published_posts = array_filter($posts, fn (array $post): bool => $post['status'] === 'published');
 
 require __DIR__ . '/../includes/partials/header.php';
 ?>
@@ -30,10 +32,10 @@ require __DIR__ . '/../includes/partials/header.php';
             <h1 class="hero__title">Thêm bạn mới <span>Thêm ngàn niềm vui!</span></h1>
             <p class="hero__text">Thú cưng là người bạn luôn mang đến niềm vui mỗi ngày. Monito có hơn 200 thú cưng để bạn lựa chọn!</p>
             <div class="button-group">
-                <button class="button button--outline" type="button" disabled>
+                <a class="button button--outline" href="about.php">
                     Giới thiệu
                     <img src="assets/images/icons/play-circle.svg" width="24" height="24" alt="">
-                </button>
+                </a>
                 <a class="button button--primary" href="#thu-cung">Khám phá ngay</a>
             </div>
         </div>
@@ -66,10 +68,10 @@ require __DIR__ . '/../includes/partials/header.php';
                 <h2 class="banner__title" id="tieu-de-banner">Thêm bạn mới <span>Thêm ngàn niềm vui!</span></h2>
                 <p class="banner__text">Thú cưng là người bạn luôn mang đến niềm vui mỗi ngày. Monito có hơn 200 thú cưng để bạn lựa chọn!</p>
                 <div class="button-group">
-                    <button class="button button--outline" type="button" disabled>
+                    <a class="button button--outline" href="about.php">
                         Giới thiệu
                         <img src="assets/images/icons/play-circle.svg" width="24" height="24" alt="">
-                    </button>
+                    </a>
                     <a class="button button--primary" href="#thu-cung">Khám phá ngay</a>
                 </div>
             </div>
@@ -82,13 +84,13 @@ require __DIR__ . '/../includes/partials/header.php';
                 <p class="section__label">Chưa biết chọn gì cho thú cưng?</p>
                 <h2 class="section__title" id="tieu-de-san-pham">Sản phẩm của chúng tôi</h2>
             </div>
-            <button class="button button--outline button--medium section__more" type="button" disabled>
+            <a class="button button--outline button--medium section__more" href="products.php">
                 Xem thêm
                 <img src="assets/images/icons/chevron-right.svg" width="20" height="20" alt="">
-            </button>
+            </a>
         </div>
         <div class="card-grid">
-            <?php foreach ($products as $product): ?>
+            <?php foreach ($products as $product_id => $product): ?>
                 <?php require __DIR__ . '/../includes/partials/product-card.php'; ?>
             <?php endforeach; ?>
         </div>
@@ -109,6 +111,24 @@ require __DIR__ . '/../includes/partials/header.php';
                 </li>
             <?php endforeach; ?>
         </ul>
+    </section>
+
+    <section class="section container" aria-labelledby="tieu-de-kien-thuc">
+        <div class="section__header">
+            <div>
+                <p class="section__label">Có thể bạn chưa biết</p>
+                <h2 class="section__title" id="tieu-de-kien-thuc">Kiến thức thú cưng</h2>
+            </div>
+            <a class="button button--outline button--medium section__more" href="blog.php">
+                Xem thêm
+                <img src="assets/images/icons/chevron-right.svg" width="20" height="20" alt="">
+            </a>
+        </div>
+        <div class="post-grid">
+            <?php foreach (array_slice($published_posts, 0, 3, true) as $post_id => $post): ?>
+                <?php require __DIR__ . '/../includes/partials/post-card.php'; ?>
+            <?php endforeach; ?>
+        </div>
     </section>
 </main>
 <?php require __DIR__ . '/../includes/partials/footer.php'; ?>
