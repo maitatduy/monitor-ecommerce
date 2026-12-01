@@ -118,6 +118,11 @@ Letter spacing của các style trên là `0`. Chữ trong hero và banner có t
 - Các form có `data-demo-form` chỉ hiện thông báo và không gửi dữ liệu khi JavaScript hoạt động. Khi làm backend, phải bỏ thuộc tính này và kiểm tra dữ liệu ở server.
 - Đăng nhập và đăng ký không có trong Figma, được thiết kế theo phong cách Monito.
 
+- Trang admin không có trong Figma, được thiết kế theo phong cách Monito. Admin gồm tổng quan, thú cưng, sản phẩm, danh mục và thương hiệu, bài viết, liên hệ và nhận tin, người dùng. Chưa có đơn hàng vì website chưa có giỏ hàng và thanh toán.
+- Admin mới có giao diện và dữ liệu mẫu. **Không đưa `public/admin/` lên server công khai trước khi có đăng nhập và phân quyền ở server.** `noindex` không phải biện pháp bảo mật.
+- `id` trên các form admin hiện là vị trí trong mảng mẫu, sẽ thay bằng ID trong database.
+- Nút đỏ của admin dùng `#b3261e` và `#8c1d18` để chữ dễ đọc hơn màu Pink Red.
+
 ### Cần đối chiếu với Figma
 
 | Phần | Node | Hiện trạng |

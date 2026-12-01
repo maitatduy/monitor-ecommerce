@@ -23,11 +23,14 @@ public/            Web root, mỗi trang là một file PHP
   index.php        Trang chủ
   category.php     Danh sách và bộ lọc
   product.php      Chi tiết, nhận ?id=
+  admin/           Các trang quản trị
   assets/          css, js, images, fonts
 includes/          Nằm ngoài web root
   config.php       Đọc cấu hình từ biến môi trường
   db.php           Tạo kết nối PDO
   functions.php    Hàm dùng chung, gồm e() và format_price()
+  sample-data.php  Dữ liệu mẫu dùng chung khi chưa có database
+  admin/           Layout và dữ liệu mẫu của trang quản trị
   partials/        header, footer, product-card...
 database/          schema.sql và seed.sql
 docs/DESIGN.md     Design token và node ID Figma
